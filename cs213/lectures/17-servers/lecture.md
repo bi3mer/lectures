@@ -10,6 +10,8 @@ paginate: true
 .choices { display: flex; gap: 48px; }
 /* Photo credits, small and out of the way. */
 .credit { font-size: 0.5em; }
+/* IEEE reference list on the last slides. */
+.references { font-size: 0.7em; }
 </style>
 
 # What Is a Server?
@@ -44,9 +46,7 @@ To use a computer, you used a **terminal**: a keyboard and a printer, wired to t
 
 ## Programming One at a Time
 
-The computer had one terminal, so only one person could use it at a time. To get a turn, you needed to sign up with a sheet where you could reserve access for an hour. You would write your program beforehand by hand. Then, the first part of your hour went to typing in your program as fast as you could, and the remaining time went to thinking and fixing bugs.<sup>1</sup>
-
-<div class="footnote">1. Steven Levy, <em>Hackers: Heroes of the Computer Revolution</em> (Garden City, NY: Anchor Press/Doubleday, 1984).</div>
+The computer had one terminal, so only one person could use it at a time. To get a turn, you needed to sign up with a sheet where you could reserve access for an hour. You would write your program beforehand by hand. Then, the first part of your hour went to typing in your program as fast as you could, and the remaining time went to thinking and fixing bugs [[1]](#43).
 
 ---
 
@@ -54,11 +54,9 @@ The computer had one terminal, so only one person could use it at a time. To get
 
 ![bg right:35%](examples/images/john-mccarthy.jpg)
 
-In 1959, John McCarthy proposed time-sharing at MIT: wire many terminals to one computer, and let everyone use it at once.<sup>1</sup>
+In 1959, John McCarthy proposed time-sharing at MIT: wire many terminals to one computer, and let everyone use it at once [[2]](#43).
 
-Most of the time spent on a program goes to thinking and typing. So while you typed, the computer could work on everyone else. When you sent a command, it got its turn, and the answer came back in a second or two.
-
-<div class="footnote">1. John McCarthy, "A Time Sharing Operator Program for Our Projected IBM 709," memorandum to P. M. Morse, January 1, 1959, <a href="https://www-formal.stanford.edu/jmc/history/timesharing-memo/timesharing-memo.html">https://www-formal.stanford.edu/jmc/history/timesharing-memo/timesharing-memo.html</a>.</div>
+Most of the time spent on a program goes to thinking and typing. So while you typed, the computer could run other people's programs. When you sent a command, it got its turn, and the answer came back in a second or two.
 
 <span class="credit">Photo: John McCarthy in 2006, by [null0](https://commons.wikimedia.org/wiki/File:John_McCarthy_Stanford.jpg), CC BY-SA 2.0</span>
 
@@ -68,13 +66,11 @@ Most of the time spent on a program goes to thinking and typing. So while you ty
 
 ![bg right:35%](examples/images/fernando-corbato.jpg)
 
-In 1961, Fernando Corbató, Marjorie Merwin-Daggett, and Robert Daley built it at MIT: the Compatible Time-Sharing System, or CTSS.<sup>1, 2</sup>
+In 1961, Fernando Corbató, Marjorie Merwin-Daggett, and Robert Daley built time-sharing at MIT: the Compatible Time-Sharing System, or CTSS [[3, 4]](#43).
 
-No more sign-up sheet: each person sat at their own terminal, wired to the one computer. People are slow and computers are fast, so each person felt like they had the computer to themselves.
+This allowed multiple people to sit at their own terminal, wired to the one computer. It was like they had their own personal computer.
 
 Fernando Corbató later won the Turing Award, computing's highest prize, largely for this work.
-
-<div class="footnote">1. Fernando J. Corbató, Marjorie Merwin-Daggett, and Robert C. Daley, "An Experimental Time-Sharing System," in <em>Proceedings of the May 1–3, 1962, Spring Joint Computer Conference</em> (New York: ACM, 1962), 335, <a href="https://doi.org/10.1145/1460833.1460871">https://doi.org/10.1145/1460833.1460871</a>.<br>2. David Walden and Tom Van Vleck, eds., <em>The Compatible Time-Sharing System (1961–1973): Fiftieth Anniversary Commemorative Overview</em> (Washington, DC: IEEE Computer Society, 2011), <a href="https://history.computer.org/pubs/2011-06-ctss.pdf">https://history.computer.org/pubs/2011-06-ctss.pdf</a>.</div>
 
 <span class="credit">Photo: Fernando Corbató, by [Jason Dorfman, MIT CSAIL](https://commons.wikimedia.org/wiki/File:Fernando_Corbato.jpg), CC BY-SA 3.0</span>
 
@@ -82,9 +78,9 @@ Fernando Corbató later won the Turing Award, computing's highest prize, largely
 
 ## Taking Turns
 
-Some commands took minutes, not seconds. If the computer ran one to the end, everyone else would wait, and everyone would be back to waiting their turn.
+Some commands took minutes (or longer), not seconds. If the computer ran one program to the end, everyone else would wait, and everyone would be back to waiting their turn.
 
-So the computer never ran anything to the end in one go. Instead it went round and round:
+So the computer never ran anything to the end in one go. Instead it went round and round [[3]](#43):
 
 1. Run one person's program for a fraction of a second.
 2. Save exactly where it stopped.
@@ -98,29 +94,102 @@ A running program is called a **process**. Laptops still do this: the browser, t
 
 Thirty people on one computer brought new questions: whose files are whose, and who is using up all the time?
 
-So each person got an **account**: a name and a **password**, typed in to **log in**. Each account had its own files and a limit on its computer time. These were some of the first computer passwords.
-
-In 1962, a student named Allan Scherr wanted more than his four hours a week. He had the computer print out everyone's passwords, and used theirs.
+So each person got an **account**: a name and a **password**, typed in to **log in**. Each account had its own files and a limit on its computer time. These were some of the first computer passwords [[4, 5]](#43).
 
 ---
 
-## The Shape of a Server
+## Time Sharing -> Server
 
-Time-sharing put the pieces together:
+- One computer, always on
+- Many people using it at once
+- Data kept for each person
 
-- one computer, always on, doing the work
-- many people asking from somewhere else
-- an account for each of them
+Servers are extremely similar.
 
-Every server since has the same shape.
+---
+
+## 1969: Three Terminals
+
+ARPA, the US military's research agency, paid for computers at universities across the country. Each was expensive, and each ran different programs.
+
+Bob Taylor, who ran the effort, had three terminals in his office, one for each computer, each with its own commands [[6]](#43).
+
+So ARPA linked the computers, letting researchers use any of them from anywhere [[6, 7]](#43).
+
+---
+
+## 1969: ARPANET
+
+![bg right:40%](examples/images/arpanet-imp.jpg)
+
+The first four sites on **ARPANET**:
+
+- UCLA
+- Stanford Research Institute (SRI)
+- UC Santa Barbara
+- University of Utah
+
+Each site got a box like this one to pass messages between computers.
+
+<span class="credit">Photo: an IMP, by [Steve Jurvetson](https://commons.wikimedia.org/wiki/File:ARPANET_first_router.jpg), CC BY 2.0</span>
+
+---
+
+## The First Message
+
+<center>
+
+![h:400](examples/images/imp-log.jpg)
+
+</center>
+
+On October 29, 1969, a student at UCLA tried to log in to SRI's computer. He typed `L`, then `O`, and SRI's computer crashed. An hour later he tried again, and the log records it: "Talked to SRI host to host" [[6]](#43).
+
+<span class="credit">Photo: [Andrew Adams](https://commons.wikimedia.org/wiki/File:The_IMP_Log_The_Very_First_Message_Sent_on_the_Internet_(6293913865).jpg), CC BY-SA 2.0</span>
+
+---
+
+## ARPANET in the 1970s
+
+<center>
+
+![h:440](examples/images/arpanet-1970s.png)
+
+</center>
+
+By the mid-1970s, ARPANET reached from Hawaii to London [[6]](#43).
+
+<span class="credit">Map: [Semaforo GMS](https://commons.wikimedia.org/wiki/File:Arpanet_in_the_1970s.png), CC BY-SA 4.0</span>
+
+---
+
+## 1983: One Set of Rules
+
+Through the 1970s, more networks appeared, each with its own rules, so they couldn't talk to each other [[7]](#43).
+
+On January 1, 1983, ARPANET switched to one shared set of rules, called **[TCP/IP](https://en.wikipedia.org/wiki/Internet_protocol_suite)**. Any network that followed them could join [[7, 8]](#43).
+
+A network of networks is an *inter*-net. This one grew into **the internet**.
+
+---
+
+## 1983: One File for the Whole Internet
+
+Computers on the internet find each other by number, called an **IP address**. Names like wikipedia.org are for people.
+
+At first, every name and number was in one file, kept by one office in California, and every computer downloaded a copy. As the internet grew, the file couldn't keep up [[9]](#43).
+
+So in 1983 came **DNS**: the list split up over many servers, each in charge of its own part [[9]](#43). It works like the contacts on a phone: you tap a name, and the phone dials a number.
+
+Remember DNS. It comes back when things go wrong.
 
 ---
 
 ## The 1980s: A Computer on Every Desk
 
-Computers got small and cheap enough for every desk. That made a new problem: everything was stuck on one desk.
+Computers got small and cheap enough for every desk. That made a new problem: files and printers were spread across many desks.
 
-- A report written on one computer and needed on another went on a floppy disk, carried by hand. People called this **sneakernet**.
+- A report written on one computer and needed on another went on a floppy disk, carried by hand. People called this **sneakernet** [[10]](#44).
 - Every desk would need its own printer.
 
 So offices joined their computers with cables, and gave one computer a job: hold everyone's files, or run the printer, and answer when asked.
@@ -129,50 +198,20 @@ So offices joined their computers with cables, and gave one computer a job: hold
 
 ## Client and Server
 
-- A **client** is a program that asks for something. A browser is a client, and so is a phone app.
-- A **server** is a program that waits to be asked, and answers.
+- A **client** is a program that asks for something. 
+- A **server** is a program that stays running, waits for clients to ask for something, and sends back what they asked for. 
 
-The computer it runs on is also called a server. It doesn't have to be a special computer: while a server program runs on your laptop, your laptop is a server.
-
----
-
-## Like a Restaurant
-
-<center>
-
-| Restaurant               | Web                             |
-| ------------------------ | ------------------------------- |
-| a customer               | the client                      |
-| placing an order         | a request                       |
-| the kitchen              | the server                      |
-| the pantry               | where the server keeps its data |
-| the plate that comes out | a response                      |
-
-</center>
-
-The customer never goes into the kitchen. The kitchen doesn't cook until someone orders, but someone has to be there, ready, the whole time it's open.
-
----
-
-## 1983: One File for the Whole Internet
-
-Computers on the internet find each other by number, called an **IP address**. Names like wikipedia.org are for people.
-
-At first, every name and number was in one file, kept by one office in California, and every computer downloaded a copy. As the internet grew, the file couldn't keep up.
-
-So in 1983 came **DNS**: the list split up over many servers, each in charge of its own part. It works like the contacts on a phone: you tap a name, and the phone dials a number.
-
-Remember DNS. It comes back when things go wrong.
+The computer that the server program runs on is also called a server. It doesn't have to be a special computer: while a server program runs on your laptop, your laptop is a server.
 
 ---
 
 ## 1989: CERN Forgets
 
-[CERN](https://home.cern/science/computing/birth-web/short-history-web) is a physics lab near Geneva, with thousands of scientists from all over the world. In 1989, it had a problem: it kept forgetting things.
+[CERN](https://home.cern/science/computing/the-birth-of-the-web/short-history-web/) is a physics lab near Geneva, with thousands of scientists from all over the world. In 1989, it had a problem: it kept forgetting things.
 
 - People came for a couple of years, then left, and what they knew left with them.
 - Every group had different computers, with different commands and different files.
-- Even notes that were written down often couldn't be found.
+- Even notes that were written down often couldn't be found [[11]](#44).
 
 Tim Berners-Lee, a programmer there, wrote a [proposal](https://www.w3.org/History/1989/proposal.html) to fix it. Its first section is called "Losing Information at CERN."
 
@@ -180,19 +219,19 @@ Tim Berners-Lee, a programmer there, wrote a [proposal](https://www.w3.org/Histo
 
 ## Vague but Exciting
 
-His idea had three parts:
+His idea had three parts [[11]](#44):
 
 1. Keep information on a computer that is always on.
 2. Let any kind of computer ask for it, using the same simple rules.
 3. Let a page link to a page on a different computer.
 
-His boss, Mike Sendall, wrote three words on the cover: *"Vague but exciting..."* That was enough to let him keep going. He called it the World Wide Web.
+His boss, Mike Sendall, wrote three words on the cover: *"Vague but exciting..."* [[12]](#44) That was enough to let him keep going. He called it the World Wide Web.
 
 ---
 
 ## 1990: The First Web Server
 
-At the end of 1990, it worked. The server was an ordinary desktop computer, a NeXT, in his office, with a handwritten label:
+At the end of 1990, it worked [[13]](#44). The server was an ordinary desktop computer, a NeXT, in his office, with a handwritten label:
 
 > This machine is a server. DO NOT POWER IT DOWN!!
 
@@ -240,7 +279,7 @@ Each response comes with a number that says how it went.
 </center>
 </div>
 
-A popular story says 404 was a room at CERN. There was no room 404: a 4 means the client made the mistake. **Try it:** type nonsense after a site's name, like `/asdfgh`. There are [dozens more codes](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status).
+A popular story says 404 was a room at CERN. There was no room 404: a 4 means the client made the mistake [[14]](#44). **Try it:** type nonsense after a site's name, like `/asdfgh`. There are [dozens more codes](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status).
 
 ---
 
@@ -248,7 +287,7 @@ A popular story says 404 was a room at CERN. There was no room 404: a 4 means th
 
 The first servers only sent files, and a file is the same for everyone. That's a **static** page. This course site is static.
 
-People wanted search boxes, forms, and today's news. So in 1993, servers learned to run a small program for each request and send back what it made. That's a **dynamic** page. Two people open the same Instagram address at the same moment and get different photos.
+People wanted search boxes, forms, and today's news. So in 1993, servers learned to run a small program for each request and send back what it made [[15]](#44). That's a **dynamic** page. Two people open the same Instagram address at the same moment and get different photos.
 
 To make a page for you, the server needs to know who you are and what you follow. Where does it keep all that?
 
@@ -403,7 +442,7 @@ Nobody can make light faster, so they made the trip shorter. A **CDN** (content 
 
 ![w:940](examples/diagrams/page-or-data.svg)
 
-With [server-side rendering](../08-js-intro/lecture.html#8), any change meant a new page. Gmail (2004) and Google Maps (2005) asked the server for only what changed, and [put it on the page](../13-js-forms-dom/lecture.html#34).
+With [server-side rendering](../08-js-intro/lecture.html#8), any change meant a new page. Gmail (2004) and Google Maps (2005) asked the server for only what changed, and [put it on the page](../13-js-forms-dom/lecture.html#34) [[16]](#44).
 
 ---
 
@@ -426,7 +465,7 @@ A store needs enough servers for its busiest day, and most sit idle the rest of 
 In 2006, Amazon started [renting out servers](https://aws.amazon.com/about-aws/our-origins/) by the hour. That's the **cloud**: someone else's computers. Microsoft and Google do it too.
 
 - A shop can rent 100 servers for a holiday sale, and give back 98 the next day.
-- When Facebook bought Instagram for $1 billion in 2012, Instagram had 13 employees, and its servers were [rented from Amazon](https://instagram-engineering.com/what-powers-instagram-hundreds-of-instances-dozens-of-technologies-adf2e22da2ad).
+- When Facebook bought Instagram for $1 billion in 2012, Instagram had 13 employees [[17]](#44), and its servers were [rented from Amazon](https://instagram-engineering.com/what-powers-instagram-hundreds-of-instances-dozens-of-technologies-adf2e22da2ad).
 
 The trade: it's their building, so when they have a bad day, so do you.
 
@@ -477,6 +516,56 @@ Facebook in 2021 and Amazon in 2025 were the same label, broken.
 Every site you opened today has people awake right now, keeping that promise.
 
 <span class="credit">Photo: [Coolcaesar](https://commons.wikimedia.org/wiki/File:First_Web_Server.jpg), CC BY-SA 3.0</span>
+
+---
+
+## References
+
+<div class="references">
+
+[1] S. Levy, *Hackers: Heroes of the Computer Revolution*. Garden City, NY, USA: Anchor Press/Doubleday, 1984.
+
+[2] J. McCarthy, "A time sharing operator program for our projected IBM 709," memorandum to P. M. Morse, Jan. 1, 1959. [Online]. Available: [https://www-formal.stanford.edu/jmc/history/timesharing-memo/timesharing-memo.html](https://www-formal.stanford.edu/jmc/history/timesharing-memo/timesharing-memo.html)
+
+[3] F. J. Corbató, M. Merwin-Daggett, and R. C. Daley, "An experimental time-sharing system," in *Proc. Spring Joint Comput. Conf.*, New York, NY, USA: ACM, 1962, pp. 335–344, doi: [10.1145/1460833.1460871](https://doi.org/10.1145/1460833.1460871).
+
+[4] D. Walden and T. Van Vleck, Eds., *The Compatible Time-Sharing System (1961–1973): Fiftieth Anniversary Commemorative Overview*. Washington, DC, USA: IEEE Comput. Soc., 2011. [Online]. Available: [https://history.computer.org/pubs/2011-06-ctss.pdf](https://history.computer.org/pubs/2011-06-ctss.pdf)
+
+[5] R. McMillan, "The world's first computer password? It was useless too," *Wired*, Jan. 2012. [Online]. Available: [https://www.wired.com/2012/01/computer-password/](https://www.wired.com/2012/01/computer-password/)
+
+[6] "ARPANET," *Wikipedia*. [Online]. Available: [https://en.wikipedia.org/wiki/ARPANET](https://en.wikipedia.org/wiki/ARPANET) (accessed Nov. 28, 2026).
+
+[7] B. M. Leiner *et al.*, "A brief history of the Internet," *ACM SIGCOMM Comput. Commun. Rev.*, vol. 39, no. 5, pp. 22–31, Oct. 2009, doi: [10.1145/1629607.1629613](https://doi.org/10.1145/1629607.1629613). [Online]. Available: [https://www.internetsociety.org/internet/history-internet/brief-history-internet/](https://www.internetsociety.org/internet/history-internet/brief-history-internet/)
+
+[8] J. Postel, "NCP/TCP transition plan," RFC 801, Nov. 1981. [Online]. Available: [https://www.rfc-editor.org/rfc/rfc801.html](https://www.rfc-editor.org/rfc/rfc801.html)
+
+[9] P. Mockapetris, "Domain names: Concepts and facilities," RFC 882, Nov. 1983. [Online]. Available: [https://www.rfc-editor.org/rfc/rfc882.html](https://www.rfc-editor.org/rfc/rfc882.html)
+
+</div>
+
+---
+
+## References (cont.)
+
+<div class="references">
+
+[10] "Sneakernet," *Wikipedia*. [Online]. Available: [https://en.wikipedia.org/wiki/Sneakernet](https://en.wikipedia.org/wiki/Sneakernet) (accessed Nov. 28, 2026).
+
+[11] T. Berners-Lee, "Information management: A proposal," CERN, Geneva, Switzerland, Mar. 1989. [Online]. Available: [https://www.w3.org/History/1989/proposal.html](https://www.w3.org/History/1989/proposal.html)
+
+[12] "Inventing the web," *symmetry*, Nov. 2005. [Online]. Available: [https://www.symmetrymagazine.org/article/november-2005/inventing-the-web](https://www.symmetrymagazine.org/article/november-2005/inventing-the-web)
+
+[13] "A short history of the Web," CERN. [Online]. Available: [https://home.cern/science/computing/the-birth-of-the-web/short-history-web/](https://home.cern/science/computing/the-birth-of-the-web/short-history-web/) (accessed Nov. 28, 2026).
+
+[14] R. Fielding, M. Nottingham, and J. Reschke, Eds., "HTTP semantics," RFC 9110, Jun. 2022. [Online]. Available: [https://www.rfc-editor.org/rfc/rfc9110.html](https://www.rfc-editor.org/rfc/rfc9110.html)
+
+[15] "Common Gateway Interface," *Wikipedia*. [Online]. Available: [https://en.wikipedia.org/wiki/Common_Gateway_Interface](https://en.wikipedia.org/wiki/Common_Gateway_Interface) (accessed Nov. 28, 2026).
+
+[16] J. J. Garrett, "Ajax: A new approach to web applications," Adaptive Path, Feb. 18, 2005. [Online]. Available: [https://web.archive.org/web/20150910072359/http://adaptivepath.org/ideas/ajax-new-approach-web-applications/](https://web.archive.org/web/20150910072359/http://adaptivepath.org/ideas/ajax-new-approach-web-applications/)
+
+[17] "Facebook is buying Instagram," NPR, Apr. 9, 2012. [Online]. Available: [https://www.npr.org/sections/thetwo-way/2012/04/09/150292381/facebook-is-buying-instagram](https://www.npr.org/sections/thetwo-way/2012/04/09/150292381/facebook-is-buying-instagram)
+
+</div>
 
 ---
 
