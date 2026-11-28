@@ -46,7 +46,7 @@ To use a computer (after punched cards), you used a **terminal**: a keyboard and
 
 ## Programming One at a Time
 
-The computer had one terminal, so only one person could use it at a time. To get a turn, you needed to sign up with a sheet where you could reserve access for an hour. You would write your program beforehand by hand. Then, the first part of your hour went to typing in your program as fast as you could, and the remaining time went to thinking and fixing bugs [[1]](#47).
+The computer had one terminal, so only one person could use it at a time. To get a turn, you needed to sign up with a sheet where you could reserve access for an hour. You would write your program beforehand by hand. Then, the first part of your hour went to typing in your program as fast as you could, and the remaining time went to thinking and fixing bugs [[1]](#46).
 
 ---
 
@@ -54,7 +54,7 @@ The computer had one terminal, so only one person could use it at a time. To get
 
 ![bg right:35%](examples/images/john-mccarthy.jpg)
 
-In 1959, John McCarthy proposed time-sharing at MIT: wire many terminals to one computer, and let everyone use it at once [[2]](#47).
+In 1959, John McCarthy proposed time-sharing at MIT: wire many terminals to one computer, and let everyone use it at once [[2]](#46).
 
 Most of the time spent on a program goes to thinking and typing. So while you typed, the computer could run other people's programs. When you sent a command, it got its turn, and the answer came back in a second or two.
 
@@ -66,7 +66,7 @@ Most of the time spent on a program goes to thinking and typing. So while you ty
 
 ![bg right:35%](examples/images/fernando-corbato.jpg)
 
-In 1961, Fernando Corbató, Marjorie Merwin-Daggett, and Robert Daley built time-sharing at MIT: the Compatible Time-Sharing System, or CTSS [[3, 4]](#47).
+In 1961, Fernando Corbató, Marjorie Merwin-Daggett, and Robert Daley built time-sharing at MIT: the Compatible Time-Sharing System, or CTSS [[3, 4]](#46).
 
 This allowed multiple people to sit at their own terminal, wired to the one computer. It was like they had their own personal computer.
 
@@ -80,7 +80,7 @@ Fernando Corbató later won the Turing Award, computing's highest prize, largely
 
 Some programs took minutes (or longer), not seconds. If the computer ran one program to the end, everyone else would wait, and everyone would be back to waiting their turn.
 
-So the computer never ran anything to the end in one go. Instead it went round and round [[3]](#47):
+So the computer never ran anything to the end in one go. Instead it went round and round [[3]](#46):
 
 1. Run one person's program for a fraction of a second.
 2. Save exactly where it stopped.
@@ -106,9 +106,9 @@ Servers are extremely similar.
 
 ## 1958: ARPA
 
-- 1957: the Soviet Union launches Sputnik, the first satellite, and catches the US off guard [[5]](#47).
-- 1958: the US creates **ARPA** (Advanced Research Projects Agency), a military agency that pays for research far beyond what the military needs right now [[5]](#47).
-- 1960s: ARPA pays for time-sharing computers in three places: MIT, UC Berkeley, and the System Development Corporation (SDC), a defense company in Santa Monica [[6]](#47).
+- 1957: the Soviet Union launches Sputnik, the first satellite, and catches the US off guard [[5]](#46).
+- 1958: the US creates **ARPA** (Advanced Research Projects Agency), a military agency that pays for research far beyond what the military needs right now [[5]](#46).
+- 1960s: ARPA pays for time-sharing computers in three places: MIT, UC Berkeley, and the System Development Corporation (SDC), a defense company in Santa Monica [[6]](#46).
 
 ---
 
@@ -116,7 +116,7 @@ Servers are extremely similar.
 
 With a **leased line**, a terminal could be far away from its computer. A leased line is a phone line rented full time, always connecting the same two places.
 
-ARPA was paying SDC to build time-sharing, and wanted researchers at UC Berkeley to try it out and report back. So ARPA gave Berkeley a Teletype and a leased line to SDC's computer in Santa Monica. What was typed in Berkeley ran in Santa Monica [[6]](#47).
+ARPA was paying SDC to build time-sharing, and wanted researchers at UC Berkeley to try it out and report back. So ARPA gave Berkeley a Teletype and a leased line to SDC's computer in Santa Monica. What was typed in Berkeley ran in Santa Monica [[6]](#46).
 
 ---
 
@@ -124,9 +124,9 @@ ARPA was paying SDC to build time-sharing, and wanted researchers at UC Berkeley
 
 ![bg right:35%](examples/images/bob-taylor.jpg)
 
-In 1966, Bob Taylor took charge of ARPA's computer research, from an office in the Pentagon, near Washington, DC [[6, 7]](#47). 
+In 1966, Bob Taylor took charge of ARPA's computer research, from an office in the Pentagon, near Washington, DC [[6, 7]](#46). 
 
-He had three terminals, one for each of the three computers. Each reached its computer over the phone network and had its own commands [[8, 9]](#48).
+He had three terminals, one for each of the three computers. Each reached its computer over the phone network and had its own commands [[8, 9]](#47).
 
 <span class="credit">Photo: Bob Taylor in 2008, by [Gardner Campbell](https://commons.wikimedia.org/wiki/File:Bob_Taylor_in_2008.jpg), CC BY-SA 2.0</span>
 
@@ -134,9 +134,9 @@ He had three terminals, one for each of the three computers. Each reached its co
 
 ## One Terminal
 
-If he was talking with someone in Santa Monica and wanted to bring in someone at MIT, he had to get up, walk to the MIT terminal, and log in again [[8]](#48).
+If he was talking with someone in Santa Monica and wanted to bring in someone at MIT, he had to get up, walk to the MIT terminal, and log in again [[8]](#47).
 
-His thought: "There ought to be one terminal that goes anywhere you want to go" [[8]](#48). That idea became ARPANET.
+His thought: "There ought to be one terminal that goes anywhere you want to go" [[8]](#47). That idea became ARPANET.
 
 ---
 
@@ -165,7 +165,7 @@ Each site got a box like this one to pass messages between computers.
 
 </center>
 
-On October 29, 1969, a student at UCLA tried to log in to SRI's computer. He typed `L`, then `O`, and SRI's computer crashed. An hour later he tried again, and the log records it: "Talked to SRI host to host" [[8]](#48).
+On October 29, 1969, a student at UCLA tried to log in to SRI's computer. He typed `L`, then `O`, and SRI's computer crashed. An hour later he tried again, and the log records it: "Talked to SRI host to host" [[8]](#47).
 
 <span class="credit">Photo: [Andrew Adams](https://commons.wikimedia.org/wiki/File:The_IMP_Log_The_Very_First_Message_Sent_on_the_Internet_(6293913865).jpg), CC BY-SA 2.0</span>
 
@@ -179,27 +179,45 @@ On October 29, 1969, a student at UCLA tried to log in to SRI's computer. He typ
 
 </center>
 
-By the mid-1970s, ARPANET reached from Hawaii to London [[8]](#48).
+By the mid-1970s, ARPANET reached from Hawaii to London [[8]](#47).
 
 <span class="credit">Map: [Semaforo GMS](https://commons.wikimedia.org/wiki/File:Arpanet_in_the_1970s.png), CC BY-SA 4.0</span>
 
 ---
 
-## 1983: One Set of Rules
+## 1971: Email
 
-Through the 1970s, more networks appeared, each with its own rules, so they couldn't talk to each other [[10]](#48).
+![bg right:35%](examples/images/ray-tomlinson.jpg)
 
-On January 1, 1983, ARPANET switched to one shared set of rules, called **[TCP/IP](https://en.wikipedia.org/wiki/Internet_protocol_suite)**. Any network that followed them could join [[10, 11]](#48).
+In 1971, Ray Tomlinson, a programmer, sent the first email over a network [[8]](#47).
 
-A network of networks is an *inter*-net. This one grew into **the internet**.
+By 1973, three-quarters of ARPANET's traffic was email [[8]](#47). 
+
+<span class="credit">Photo: Ray Tomlinson in 2004, by [Andreu Veà, WiWiW.org](https://commons.wikimedia.org/wiki/File:Ray_Tomlinson.jpg), CC BY-SA 3.0</span>
 
 ---
 
-## 1983: One File for the Whole Internet
+## 1974: One File for Every Name
 
-Computers on the internet find each other by number, called an **IP address**. Names like wikipedia.org are for people.
+![bg right:35%](examples/images/elizabeth-feinler.jpg)
 
-At first, every name and number was in one file, kept by one office in California, and every computer downloaded a copy. As the internet grew, the file couldn't keep up [[12]](#48).
+Computers on ARPANET found each other by number, called an **address**. Names were for people.
+
+At first, every name and number was in one file, called `HOSTS.TXT`. It was kept by the Network Information Center at SRI (Stanford Research Institute) in Menlo Park, California. Elizabeth Feinler ran the center, and her team updated the file almost every day [[10]](#47).
+
+Every computer downloaded a copy from SRI's machine [[11]](#47).
+
+<span class="credit">Photo: Elizabeth Feinler in 2011, by [Elizabeth Feinler](https://commons.wikimedia.org/wiki/File:ElizabethFeinler-2011.jpg), CC BY-SA 3.0</span>
+
+---
+
+## 1983: One Set of Rules
+
+Through the 1970s, more networks appeared. Each had its own rules for sending a message: where the address goes, how long a message can be, and what to do if one gets lost. A message sent by one network's rules made no sense on another, so they couldn't talk to each other [[12]](#47).
+
+On January 1, 1983, ARPANET switched to one shared set of rules, called **[TCP/IP](https://en.wikipedia.org/wiki/Internet_protocol_suite)**. Any network that followed them could join [[12, 13]](#47).
+
+A network of networks is an *inter*-net. This one grew into **the internet**.
 
 ---
 
@@ -207,29 +225,11 @@ At first, every name and number was in one file, kept by one office in Californi
 
 ![bg right:35%](examples/images/paul-mockapetris.jpg)
 
-In 1983 came **DNS** (Domain Name System), designed by Paul Mockapetris: the list split up over many servers, each in charge of its own part [[12]](#48). It works like the contacts on a phone: you tap a name, and the phone dials a number.
+On the internet, a computer's number is called an **IP address**. As the internet grew, one file of every name and number couldn't keep up.
+
+In 1983 came **DNS** (Domain Name System), designed by Paul Mockapetris: the list split up over many servers, each in charge of its own part [[11]](#47). 
 
 <span class="credit">Photo: Paul Mockapetris in 2013, by [Jordiipa](https://commons.wikimedia.org/wiki/File:Paul_Mockapetris.JPG), CC BY-SA 3.0</span>
-
----
-
-## The 1980s: A Computer on Every Desk
-
-Computers got small and cheap enough for every desk. That made a new problem: files and printers were spread across many desks.
-
-- A report written on one computer and needed on another went on a floppy disk, carried by hand. People called this **sneakernet** [[13]](#48).
-- Every desk would need its own printer.
-
-So offices joined their computers with cables, and gave one computer a job: hold everyone's files, or run the printer, and answer when asked.
-
----
-
-## Client and Server
-
-- A **client** is a program that asks for something. 
-- A **server** is a program that stays running, waits for clients to ask for something, and sends back what they asked for. 
-
-The computer that the server program runs on is also called a server. It doesn't have to be a special computer: while a server program runs on your laptop, your laptop is a server.
 
 ---
 
@@ -245,7 +245,7 @@ Tim Berners-Lee, a programmer there, wrote a [proposal](https://www.w3.org/Histo
 
 ---
 
-## Vague but Exciting
+## Tim Berner-Lee's Idea
 
 His idea had three parts [[14]](#48):
 
@@ -253,31 +253,29 @@ His idea had three parts [[14]](#48):
 2. Let any kind of computer ask for it, using the same simple rules.
 3. Let a page link to a page on a different computer.
 
-His boss, Mike Sendall, wrote three words on the cover: *"Vague but exciting..."* [[15]](#49) That was enough to let him keep going. He called it the World Wide Web.
+His boss, Mike Sendall, wrote three words on the cover: *"Vague but exciting..."* [[15]](#48) That was enough to let him keep going. He called it the World Wide Web.
 
 ---
 
 ## 1990: The First Web Server
 
-At the end of 1990, it worked [[16]](#49). The server was an ordinary desktop computer, a NeXT, in his office, with a handwritten label:
+![bg right:40%](examples/images/first-web-server.jpg)
+
+At the end of 1990, it worked [[16]](#48). The server was an ordinary desktop computer, a NeXT, in his office, with a handwritten label:
 
 > This machine is a server. DO NOT POWER IT DOWN!!
 
 For a while, it was the only web server there was. Turning it off turned off the web.
 
+<span class="credit">Photo: [Coolcaesar](https://commons.wikimedia.org/wiki/File:First_Web_Server.jpg), CC BY-SA 3.0</span>
+
 ---
 
-## The First Web Server
+## Client and Server
 
-<center>
-
-![h:440](examples/images/first-web-server.jpg)
-
-</center>
-
-The paper on the keyboard is a copy of the proposal.
-
-<span class="credit">Photo: [Coolcaesar](https://commons.wikimedia.org/wiki/File:First_Web_Server.jpg), CC BY-SA 3.0</span>
+- A **server** is a program that stays running.
+- A **client** is a program that talks to a server.
+- The computer a server runs on is called a server too.
 
 ---
 
@@ -307,7 +305,7 @@ Each response comes with a number that says how it went.
 </center>
 </div>
 
-A popular story says 404 was a room at CERN. There was no room 404: a 4 means the client made the mistake [[17]](#49). **Try it:** type nonsense after a site's name, like `/asdfgh`. There are [dozens more codes](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status).
+A popular story says 404 was a room at CERN. There was no room 404: a 4 means the client made the mistake [[17]](#48). **Try it:** type nonsense after a site's name, like `/asdfgh`. There are [dozens more codes](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status).
 
 ---
 
@@ -315,7 +313,7 @@ A popular story says 404 was a room at CERN. There was no room 404: a 4 means th
 
 The first servers only sent files, and a file is the same for everyone. That's a **static** page. This course site is static.
 
-People wanted search boxes, forms, and today's news. So in 1993, servers learned to run a small program for each request and send back what it made [[18]](#49). That's a **dynamic** page. Two people open the same Instagram address at the same moment and get different photos.
+People wanted search boxes, forms, and today's news. So in 1993, servers learned to run a small program for each request and send back what it made [[18]](#48). That's a **dynamic** page. Two people open the same Instagram address at the same moment and get different photos.
 
 To make a page for you, the server needs to know who you are and what you follow. Where does it keep all that?
 
@@ -470,7 +468,7 @@ Nobody can make light faster, so they made the trip shorter. A **CDN** (content 
 
 ![w:940](examples/diagrams/page-or-data.svg)
 
-With [server-side rendering](../08-js-intro/lecture.html#8), any change meant a new page. Gmail (2004) and Google Maps (2005) asked the server for only what changed, and [put it on the page](../13-js-forms-dom/lecture.html#34) [[19]](#49).
+With [server-side rendering](../08-js-intro/lecture.html#8), any change meant a new page. Gmail (2004) and Google Maps (2005) asked the server for only what changed, and [put it on the page](../13-js-forms-dom/lecture.html#34) [[19]](#48).
 
 ---
 
@@ -493,7 +491,7 @@ A store needs enough servers for its busiest day, and most sit idle the rest of 
 In 2006, Amazon started [renting out servers](https://aws.amazon.com/about-aws/our-origins/) by the hour. That's the **cloud**: someone else's computers. Microsoft and Google do it too.
 
 - A shop can rent 100 servers for a holiday sale, and give back 98 the next day.
-- When Facebook bought Instagram for $1 billion in 2012, Instagram had 13 employees [[20]](#49), and its servers were [rented from Amazon](https://instagram-engineering.com/what-powers-instagram-hundreds-of-instances-dozens-of-technologies-adf2e22da2ad).
+- When Facebook bought Instagram for $1 billion in 2012, Instagram had 13 employees [[20]](#48), and its servers were [rented from Amazon](https://instagram-engineering.com/what-powers-instagram-hundreds-of-instances-dozens-of-technologies-adf2e22da2ad).
 
 The trade: it's their building, so when they have a bad day, so do you.
 
@@ -577,15 +575,13 @@ Every site you opened today has people awake right now, keeping that promise.
 
 [9] "Internet history of 1960s," Computer History Museum. [Online]. Available: [https://www.computerhistory.org/internethistory/1960s/](https://www.computerhistory.org/internethistory/1960s/) (accessed Nov. 28, 2026).
 
-[10] B. M. Leiner *et al.*, "A brief history of the Internet," *ACM SIGCOMM Comput. Commun. Rev.*, vol. 39, no. 5, pp. 22–31, Oct. 2009, doi: [10.1145/1629607.1629613](https://doi.org/10.1145/1629607.1629613). [Online]. Available: [https://www.internetsociety.org/internet/history-internet/brief-history-internet/](https://www.internetsociety.org/internet/history-internet/brief-history-internet/)
+[10] "Elizabeth J. Feinler," *Wikipedia*. [Online]. Available: [https://en.wikipedia.org/wiki/Elizabeth_J._Feinler](https://en.wikipedia.org/wiki/Elizabeth_J._Feinler) (accessed Nov. 28, 2026).
 
-[11] J. Postel, "NCP/TCP transition plan," RFC 801, Nov. 1981. [Online]. Available: [https://www.rfc-editor.org/rfc/rfc801.html](https://www.rfc-editor.org/rfc/rfc801.html)
+[11] P. Mockapetris, "Domain names: Concepts and facilities," RFC 882, Nov. 1983. [Online]. Available: [https://www.rfc-editor.org/rfc/rfc882.html](https://www.rfc-editor.org/rfc/rfc882.html)
 
-[12] P. Mockapetris, "Domain names: Concepts and facilities," RFC 882, Nov. 1983. [Online]. Available: [https://www.rfc-editor.org/rfc/rfc882.html](https://www.rfc-editor.org/rfc/rfc882.html)
+[12] B. M. Leiner *et al.*, "A brief history of the Internet," *ACM SIGCOMM Comput. Commun. Rev.*, vol. 39, no. 5, pp. 22–31, Oct. 2009, doi: [10.1145/1629607.1629613](https://doi.org/10.1145/1629607.1629613). [Online]. Available: [https://www.internetsociety.org/internet/history-internet/brief-history-internet/](https://www.internetsociety.org/internet/history-internet/brief-history-internet/)
 
-[13] "Sneakernet," *Wikipedia*. [Online]. Available: [https://en.wikipedia.org/wiki/Sneakernet](https://en.wikipedia.org/wiki/Sneakernet) (accessed Nov. 28, 2026).
-
-[14] T. Berners-Lee, "Information management: A proposal," CERN, Geneva, Switzerland, Mar. 1989. [Online]. Available: [https://www.w3.org/History/1989/proposal.html](https://www.w3.org/History/1989/proposal.html)
+[13] J. Postel, "NCP/TCP transition plan," RFC 801, Nov. 1981. [Online]. Available: [https://www.rfc-editor.org/rfc/rfc801.html](https://www.rfc-editor.org/rfc/rfc801.html)
 
 </div>
 
@@ -594,6 +590,8 @@ Every site you opened today has people awake right now, keeping that promise.
 ## References (cont.)
 
 <div class="references">
+
+[14] T. Berners-Lee, "Information management: A proposal," CERN, Geneva, Switzerland, Mar. 1989. [Online]. Available: [https://www.w3.org/History/1989/proposal.html](https://www.w3.org/History/1989/proposal.html)
 
 [15] J. Gillies, "Inventing the web," *symmetry*, Nov. 1, 2005. [Online]. Available: [https://web.archive.org/web/20160324051401/http://www.symmetrymagazine.org/article/november-2005/inventing-the-web](https://web.archive.org/web/20160324051401/http://www.symmetrymagazine.org/article/november-2005/inventing-the-web)
 
