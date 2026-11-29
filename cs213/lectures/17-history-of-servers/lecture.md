@@ -380,9 +380,9 @@ A server that answers with data instead of pages is called a **web API**. A weat
 
 ---
 
-## Next Up: Building a Server with Node.js
+## Next Up: What the Server Knows About You
 
-[Building a Server with Node.js](../18-node-server/lecture.html)
+[What the Server Knows About You](../18-what-servers-know/lecture.html)
 
 ---
 
