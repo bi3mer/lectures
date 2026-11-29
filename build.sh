@@ -64,7 +64,6 @@ skip=(
   cs213/lectures/08-js-intro/todo.md
   cs213/lectures/14-js-dom/notes.md
   cs213/lectures/other-links-to-fix-later.md
-  cs213/lectures/18-node-server/lecture.md
   future-plans/plan.md
 )
 

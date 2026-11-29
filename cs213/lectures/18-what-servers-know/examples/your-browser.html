@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>What Your Browser Tells Every Page</title>
+    <style>
+      :root {
+        --bg: #064f6e;
+        --text: #f5ecc2;
+        --accent: #f99d1b;
+        --secondary: #a8c1cc;
+        --rule: #38728b;
+        --card: #032837;
+        color-scheme: dark;
+      }
+
+      body {
+        max-width: 760px;
+        margin: 0 auto;
+        padding: 16px;
+        font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+        background-color: var(--bg);
+        color: var(--text);
+      }
+
+      h1 {
+        border-bottom: 4px solid var(--accent);
+        padding-bottom: 8px;
+      }
+
+      p {
+        color: var(--secondary);
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        background-color: var(--card);
+      }
+
+      th,
+      td {
+        padding: 8px 12px;
+        border-bottom: 1px solid var(--rule);
+        text-align: left;
+        vertical-align: top;
+      }
+
+      th {
+        width: 30%;
+        color: var(--accent);
+      }
+
+      td {
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        overflow-wrap: anywhere;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>What Your Browser Tells Every Page</h1>
+    <p>
+      Any page's JavaScript can read all of this, with no permission prompt.
+      Compare yours with the person next to you.
+    </p>
+    <table id="facts"></table>
+    <script src="your-browser.js"></script>
+  </body>
+</html>
