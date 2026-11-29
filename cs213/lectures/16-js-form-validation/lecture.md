@@ -480,6 +480,6 @@ Anyone can change the webpage in DevTools or send data the server without a brow
 
 ---
 
-## Next Up: What Is a Server?
+## Next Up: A History of Servers
 
-[What Is a Server?](../17-servers/lecture.html)
+[A History of Servers](../17-history-of-servers/lecture.html)

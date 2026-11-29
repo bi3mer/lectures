@@ -282,7 +282,7 @@ The types are like scaffolding: there while we build, and gone when it opens.
 
 ## Predict: A Server's Answer
 
-Our TypeScript says a player's points are a number. The compiler finds no mistakes. Then, with the page running, a [server](../17-servers/lecture.html#28) sends us the points as the text "600", and we add 1.
+Our TypeScript says a player's points are a number. The compiler finds no mistakes. Then, with the page running, a [server](../17-history-of-servers/lecture.html#28) sends us the points as the text "600", and we add 1.
 
 What happens?
 
@@ -405,8 +405,3 @@ One more twist: TypeScript's compiler was written in TypeScript. In 2026, Micros
 - It finds code that doesn't fit together, not code that does the wrong thing.
 - It takes time, and helps most when there's a lot of code and many people.
 
----
-
-## Next Up: Wrap-Up
-
-[Wrap-Up](../19-wrap-up/lecture.html)

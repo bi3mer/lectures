@@ -1,4 +1,4 @@
-# To Confirm: 17-servers
+# To Confirm: 17-history-of-servers
 
 Historical claims in `lecture.md` that were not fully verified.
 
