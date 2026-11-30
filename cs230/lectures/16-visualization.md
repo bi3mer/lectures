@@ -235,7 +235,7 @@ Passing `ax=ax` tells `plot` to draw February on January's Axes instead of start
 
 ---
 
-## Naming Lines: `label`
+## Labels
 
 <div class="cols">
 <div>
