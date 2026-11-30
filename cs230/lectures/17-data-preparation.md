@@ -42,11 +42,11 @@ print(df)
 
 - [Numbers](#4): `quantity` holds `two`, and order 1004 is for `-1` drinks
 - [Dates](#15): September 31 does not exist, and 2062 has not happened yet
-- [Strings](#24): `Tea`, `" latte "`, and `COFFEE` add stray capitals and spaces to drink names, and one price is `$4.75`
-- [Categories](#36): the sizes include `Large`, `med`, and a blank
-- [Key Fields](#47): order 1006 appears twice
-- [Consistency](#54): 20 teas at 2.75 each do not cost 5.50
-- [Missing Rows](#59): customer C05 has no row in a file we read later
+- [Strings](#29): `Tea`, `" latte "`, and `COFFEE` add stray capitals and spaces to drink names, and one price is `$4.75`
+- [Categories](#41): the sizes include `Large`, `med`, and a blank
+- [Key Fields](#52): order 1006 appears twice
+- [Consistency](#59): 20 teas at 2.75 each do not cost 5.50
+- [Missing Rows](#64): customer C05 has no row in a file we read later
 
 **Data preparation** is finding and fixing problems like these before we use a table
 
@@ -248,7 +248,7 @@ df = df[(df["quantity"] >= 1) & (df["quantity"] <= 10)]
 print(f"Drinks sold: {df['quantity'].sum()}")
 ```
 
-`NaN` fails every comparison, so `two` drops out along with `-1` and `20`. Order 1006 counts twice, which [Key Fields](#47) fixes.
+`NaN` fails every comparison, so `two` drops out along with `-1` and `20`. Order 1006 counts twice, which [Key Fields](#52) fixes.
 
 ---
 
@@ -319,6 +319,20 @@ print(df[["order_id", "date", "day"]].tail())
 
 ---
 
+## Common `.dt` Methods
+
+| Name | What it does |
+|------|--------------|
+| [`.dt.year`](https://pandas.pydata.org/docs/reference/api/pandas.Series.dt.year.html) | Gives the year as a number |
+| [`.dt.month`](https://pandas.pydata.org/docs/reference/api/pandas.Series.dt.month.html) | Gives the month as a number, 1 to 12 |
+| [`.dt.day`](https://pandas.pydata.org/docs/reference/api/pandas.Series.dt.day.html) | Gives the day of the month, 1 to 31 |
+| [`.dt.day_name()`](https://pandas.pydata.org/docs/reference/api/pandas.Series.dt.day_name.html) | Gives the name of the day, such as `Monday` |
+| [`.dt.month_name()`](https://pandas.pydata.org/docs/reference/api/pandas.Series.dt.month_name.html) | Gives the name of the month, such as `March` |
+| [`.dt.dayofweek`](https://pandas.pydata.org/docs/reference/api/pandas.Series.dt.dayofweek.html) | Gives the day of the week, Monday as 0 |
+| [`.dt.quarter`](https://pandas.pydata.org/docs/reference/api/pandas.Series.dt.quarter.html) | Gives the quarter of the year, 1 to 4 |
+
+---
+
 ## Dates in a Range: `between`
 
 ```python
@@ -364,14 +378,52 @@ dtype: str
 
 ---
 
-## Orders by Day
+## Problem: Orders by Day, Part 1
+
+How do you keep only the orders from year 2026 and month 9 in a table named `september`?
+
+---
+
+## Solution: Orders by Day, Part 1
+
+```python
+df = pd.read_csv(orders_url)
+df["date"] = pd.to_datetime(df["date"], errors="coerce")
+date = df["date"].dt
+september = df[(date.year == 2026) & (date.month == 9)]
+```
+
+Order 1007's 2062-09-04 is in month 9 too, so checking the month alone would keep it. Order 1005's `NaT` has no year or month, so it fails both checks.
+
+---
+
+## Problem: Orders by Day, Part 2
+
+How do you count the orders in `september` on each day of the week? Store the counts in `counts`.
+
+---
+
+## Solution: Orders by Day, Part 2
+
+```python
+df = pd.read_csv(orders_url)
+df["date"] = pd.to_datetime(df["date"], errors="coerce")
+date = df["date"].dt
+september = df[(date.year == 2026) & (date.month == 9)]
+
+counts = september["date"].dt.day_name().value_counts()
+```
+
+`day_name` gives each date's day, and [`value_counts`](15-pandas.html#69) counts each day name. Thursday's 2 counts order 1006 twice.
+
+---
+
+## Problem: Orders by Day, Part 3
 
 <div class="cols">
 <div>
 
-- Count the orders on each day of the week
-- Keep only orders from year 2026 and month 9
-- Draw the counts as a bar chart with flat day names, `Orders` up the side, and nothing named along the bottom
+How do you draw `counts` as a bar chart with flat day names, `Orders` up the side, and nothing named along the bottom?
 
 </div>
 <div>
@@ -383,20 +435,14 @@ dtype: str
 
 ---
 
-## Orders by Day: The Code
+## Solution: Orders by Day, Part 3
 
 ```python
-df = pd.read_csv(orders_url)
-df["date"] = pd.to_datetime(df["date"], errors="coerce")
-date = df["date"].dt
-september = df[(date.year == 2026) & (date.month == 9)]
-
-counts = september["date"].dt.day_name().value_counts()
 counts.plot(kind="bar", rot=0, xlabel="", ylabel="Orders")
 plt.show()
 ```
 
-`september` keeps the orders from year 2026 and month 9. Order 1007's 2062-09-04 is in month 9 too, so checking the month alone would keep it. [`value_counts`](15-pandas.html#69) counts each day name, and its index becomes the names along the bottom. Thursday's 2 counts order 1006 twice.
+The index of `counts` gives the names along the bottom. Without `xlabel=""`, the chart names them `date`, the index's name.
 
 ---
 
@@ -450,23 +496,17 @@ print(list(df["item"].unique()))
 ```python
 df = pd.read_csv(orders_url)
 df["price"] = pd.to_numeric(df["price"].str.replace("$", ""))
-print(df[["order_id", "price"]])
+print(df[["order_id", "price"]].head())
 ```
 
-```
-   order_id  price
+<pre><code>   order_id  price
 0      1001   3.00
 1      1002   2.75
-2      1003   4.75
+<strong>2      1003   4.75</strong>
 3      1004   3.50
-4      1005   2.50
-5      1006   4.25
-6      1006   4.25
-7      1007   3.25
-8      1008   2.75
-```
+4      1005   2.50</code></pre>
 
-`.str.replace` swaps each `$` for nothing, as [`replace`](06-strings-and-format-strings.html#90) does on one string, so `to_numeric` can read order 1003's price. [`errors="coerce"`](#8) alone would have turned `$4.75` into `NaN`.
+`.str.replace` swaps each `$` for nothing, as [`replace`](06-strings-and-format-strings.html#90) does on one string, so `to_numeric` can read order 1003's price. [`errors="coerce"`](#8) would have turned `$4.75` into `NaN`.
 
 ---
 
@@ -653,20 +693,11 @@ df["size"] = df["size"].str.lower().replace("med", "medium")
 
 sizes = pd.CategoricalDtype(["small", "medium", "large"], ordered=True)
 df["size"] = df["size"].astype(sizes)
-print(df[["order_id", "size"]].sort_values("size"))
+print(list(df["size"].sort_values().unique()))
 ```
 
 ```
-   order_id    size
-0      1001   small
-4      1005   small
-1      1002  medium
-5      1006  medium
-6      1006  medium
-8      1008  medium
-2      1003   large
-3      1004   large
-7      1007     NaN
+['small', 'medium', 'large', nan]
 ```
 
 `sort_values` follows the list's order, where alphabetical order would put `large` first. Clean the values first: `astype` turns any value not in the list into `NaN`, with a warning.
@@ -681,17 +712,11 @@ df["size"] = df["size"].str.lower().replace("med", "medium")
 sizes = pd.CategoricalDtype(["small", "medium", "large"], ordered=True)
 df["size"] = df["size"].astype(sizes)
 big = df[df["size"] >= "medium"]
-print(big[["order_id", "size"]])
+print(list(big["size"].unique()))
 ```
 
 ```
-   order_id    size
-1      1002  medium
-2      1003   large
-3      1004   large
-5      1006  medium
-6      1006  medium
-8      1008  medium
+['medium', 'large']
 ```
 
 `ordered=True` lets `<` and `>=` compare values by their place in the list, so `>= "medium"` keeps medium and large. Without it, `>=` raises a `TypeError`.
@@ -716,7 +741,7 @@ large     2
 Name: count, dtype: int64
 ```
 
-The café's register leaves `size` blank for a medium, so order 1007 belongs in [the last filter](#40). `fillna` puts one value in place of every `NaN`, and in a category column that value must be one of the categories, or pandas raises a `TypeError`.
+The café's register leaves `size` blank for a medium, so order 1007 belongs in [the last filter](#45). `fillna` puts one value in place of every `NaN`, and in a category column that value must be one of the categories, or pandas raises a `TypeError`.
 
 ---
 
@@ -938,23 +963,17 @@ df = pd.read_csv(orders_url)
 df["quantity"] = pd.to_numeric(df["quantity"], errors="coerce")
 df["price"] = pd.to_numeric(df["price"].str.replace("$", ""))
 df["quantity"] = df["quantity"].fillna(df["total"] / df["price"])
-print(df[["order_id", "quantity", "price", "total"]])
+print(df[["order_id", "quantity", "price", "total"]].head())
 ```
 
-```
-   order_id  quantity  price  total
+<pre><code>   order_id  quantity  price  total
 0      1001       2.0   3.00   6.00
 1      1002       1.0   2.75   2.75
 2      1003       1.0   4.75   4.75
 3      1004      -1.0   3.50  -3.50
-4      1005       2.0   2.50   5.00
-5      1006       1.0   4.25   4.25
-6      1006       1.0   4.25   4.25
-7      1007       2.0   3.25   6.50
-8      1008      20.0   2.75   5.50
-```
+<strong>4      1005       2.0   2.50   5.00</strong></code></pre>
 
-Given a Series, [`fillna`](#41) fills each missing value from the same row, so order 1005's quantity is `5.00 / 2.50`.
+Given a Series, [`fillna`](#46) fills each missing value from the same row, so order 1005's quantity is `5.00 / 2.50`.
 
 ---
 
@@ -1069,7 +1088,7 @@ fans = customers[customers["customer"].isin(lattes["customer"])]
 print(fans["email"])
 ```
 
-Without `strip`, order 1003's `" latte "` would not match, and Alan would be left out. His email still has no `@`, as [`.str.contains`](#33) found.
+Without `strip`, order 1003's `" latte "` would not match, and Alan would be left out. His email still has no `@`, as [`.str.contains`](#38) found.
 
 ---
 
@@ -1149,7 +1168,7 @@ plt.show()
 </div>
 </div>
 
-[`pivot_table`](15-pandas.html#72) turns the long table wide again, now with a row for each month, so `plot` draws a line for each drink. The [category](#39) keeps the months in order; as strings, November would come first.
+[`pivot_table`](15-pandas.html#72) turns the long table wide again, now with a row for each month, so `plot` draws a line for each drink. The [category](#44) keeps the months in order; as strings, November would come first.
 
 ---
 
@@ -1186,4 +1205,6 @@ In the wide table, this takes a condition for each month column, and a row could
 
 ## Next Up: Final Projects
 
-The pandas guides cover each topic in depth: [missing data](https://pandas.pydata.org/docs/user_guide/missing_data.html), [strings](https://pandas.pydata.org/docs/user_guide/text.html), [dates](https://pandas.pydata.org/docs/user_guide/timeseries.html), [categories](https://pandas.pydata.org/docs/user_guide/categorical.html), and [reshaping](https://pandas.pydata.org/docs/user_guide/reshaping.html).
+TBA
+
+<!--The pandas guides cover each topic in depth: [missing data](https://pandas.pydata.org/docs/user_guide/missing_data.html), [strings](https://pandas.pydata.org/docs/user_guide/text.html), [dates](https://pandas.pydata.org/docs/user_guide/timeseries.html), [categories](https://pandas.pydata.org/docs/user_guide/categorical.html), and [reshaping](https://pandas.pydata.org/docs/user_guide/reshaping.html).-->
