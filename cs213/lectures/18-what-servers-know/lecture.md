@@ -68,7 +68,7 @@ The first line is the [request](../17-history-of-servers/lecture.html#25): get t
 </center>
 </div>
 
-Every request also comes from an [IP address](../17-history-of-servers/lecture.html#20), so the response knows where to go. An IP address gives away roughly where you are, often the city.
+Every request also comes from an [IP address](../17-history-of-servers/lecture.html#19), so the response knows where to go. An IP address gives away roughly where you are, often the city.
 
 ---
 

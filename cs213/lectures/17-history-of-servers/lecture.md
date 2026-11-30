@@ -94,21 +94,13 @@ A running program is called a **process**. Laptops still do this: the browser, t
 
 ---
 
-## Time Sharing -> Server
-
-- One computer, always on
-- Many people using it at once
-- Data kept for each person
-
-Servers are extremely similar.
-
----
-
 ## 1958: ARPA
 
-- 1957: the Soviet Union launches Sputnik, the first satellite, and catches the US off guard [[5]](#35).
-- 1958: the US creates **ARPA** (Advanced Research Projects Agency), a military agency that pays for research far beyond what the military needs right now [[5]](#35).
-- 1960s: ARPA pays for time-sharing computers in three places: MIT, UC Berkeley, and the System Development Corporation (SDC), a defense company in Santa Monica [[6]](#35).
+- 1957: the Soviet Union launched Sputnik, the first satellite [[5]](#35).
+- 1958: the US created **ARPA** (Advanced Research Projects Agency) [[5]](#35).<sup>1</sup>
+- 1960s: ARPA paid for time-sharing computers in three places: MIT, UC Berkeley, and the System Development Corporation (SDC), a defense company in Santa Monica [[6]](#35).
+
+<div class="footnote">1. ARPA was renamed DARPA (Defense Advanced Research Projects Agency) in 1972, back to ARPA in 1993, and to DARPA again in 1996 <a href="#35">[5]</a>.</div>
 
 ---
 
@@ -124,7 +116,7 @@ ARPA was paying SDC to build time-sharing, and wanted researchers at UC Berkeley
 
 ![bg right:35%](examples/images/bob-taylor.jpg)
 
-In 1966, Bob Taylor took charge of ARPA's computer research, from an office in the Pentagon, near Washington, DC [[6, 7]](#35). 
+In 1966, Bob Taylor took charge of ARPA's computer research, from an office in the Pentagon, near Washington, DC [[6, 7]](#35).
 
 He had three terminals, one for each of the three computers. Each reached its computer over the phone network and had its own commands [[8, 9]](#36).
 
@@ -161,13 +153,13 @@ Each site got a box like this one to pass messages between computers.
 
 <center>
 
-![h:400](examples/images/imp-log.jpg)
+![h:350](examples/images/imp-log.jpg)
 
 </center>
 
 On October 29, 1969, a student at UCLA tried to log in to SRI's computer. He typed `L`, then `O`, and SRI's computer crashed. An hour later he tried again, and the log records it: "Talked to SRI host to host" [[8]](#36).
 
-<span class="credit">Photo: [Andrew Adams](https://commons.wikimedia.org/wiki/File:The_IMP_Log_The_Very_First_Message_Sent_on_the_Internet_(6293913865).jpg), CC BY-SA 2.0</span>
+<span class="credit">Photo: [Andrew Adams](<https://commons.wikimedia.org/wiki/File:The_IMP_Log_The_Very_First_Message_Sent_on_the_Internet_(6293913865).jpg>), CC BY-SA 2.0</span>
 
 ---
 
@@ -191,7 +183,7 @@ By the mid-1970s, ARPANET reached from Hawaii to London [[8]](#36).
 
 In 1971, Ray Tomlinson, a programmer, sent the first email over a network [[8]](#36).
 
-By 1973, three-quarters of ARPANET's traffic was email [[8]](#36). 
+By 1973, three-quarters of ARPANET's traffic was email [[8]](#36).
 
 <span class="credit">Photo: Ray Tomlinson in 2004, by [Andreu Veà, WiWiW.org](https://commons.wikimedia.org/wiki/File:Ray_Tomlinson.jpg), CC BY-SA 3.0</span>
 
@@ -217,7 +209,7 @@ Through the 1970s, more networks appeared. Each had its own rules for sending a 
 
 On January 1, 1983, ARPANET switched to one shared set of rules, called **[TCP/IP](https://en.wikipedia.org/wiki/Internet_protocol_suite)**. Any network that followed them could join [[12, 13]](#36).
 
-A network of networks is an *inter*-net. This one grew into **the internet**.
+A network of networks is an _inter_-net. This one grew into **the internet**.
 
 ---
 
@@ -227,7 +219,7 @@ A network of networks is an *inter*-net. This one grew into **the internet**.
 
 On the internet, a computer's number is called an **IP address**. As the internet grew, one file of every name and number couldn't keep up.
 
-In 1983 came **DNS** (Domain Name System), designed by Paul Mockapetris: the list split up over many servers, each in charge of its own part [[11]](#36). 
+In 1983 came **DNS** (Domain Name System), designed by Paul Mockapetris: the list split up over many servers, each in charge of its own part [[11]](#36).
 
 <span class="credit">Photo: Paul Mockapetris in 2013, by [Jordiipa](https://commons.wikimedia.org/wiki/File:Paul_Mockapetris.JPG), CC BY-SA 3.0</span>
 
@@ -245,7 +237,7 @@ Tim Berners-Lee, a programmer there, wrote a [proposal](https://www.w3.org/Histo
 
 ---
 
-## The World Wide Web 
+## The World Wide Web
 
 ![bg right:35%](examples/images/tim-berners-lee.jpg)
 
@@ -255,9 +247,9 @@ His idea had three parts [[14]](#37):
 2. Let any kind of computer ask for it, using the same simple rules.
 3. Let a page link to a page on a different computer.
 
-His boss, Mike Sendall, wrote three words on the cover: *"Vague but exciting..."* [[15]](#37) That was enough to let him keep going. 
+His boss, Mike Sendall, wrote three words on the cover: _"Vague but exciting..."_ [[15]](#37)
 
-<span class="credit">Photo: Tim Berners-Lee in 2014, by [Paul Clarke](https://commons.wikimedia.org/wiki/File:Sir_Tim_Berners-Lee_(cropped).jpg), CC BY-SA 4.0</span>
+<span class="credit">Photo: Tim Berners-Lee in 2014, by [Paul Clarke](<https://commons.wikimedia.org/wiki/File:Sir_Tim_Berners-Lee_(cropped).jpg>), CC BY-SA 4.0</span>
 
 ---
 
@@ -272,6 +264,18 @@ At the end of 1990, it worked [[16]](#37). The server was an ordinary desktop co
 For a while, it was the only web server there was. Turning it off turned off the web.
 
 <span class="credit">Photo: [Coolcaesar](https://commons.wikimedia.org/wiki/File:First_Web_Server.jpg), CC BY-SA 3.0</span>
+
+---
+
+## Aside: The Dark Web
+
+![bg right:35%](examples/images/paul-syverson.jpg)
+
+The **dark web** is made of websites that can be reached only through networks like Tor, which run on top of the internet and hide where each site and visitor is [[17]](#37).
+
+Tor grew out of **onion routing**, invented in the mid-1990s by Paul Syverson and others at the US Naval Research Laboratory [[17]](#37).
+
+<span class="credit">Photo: Paul Syverson in 2012, by [Jamie J. Hartman, U.S. Naval Research Laboratory](https://commons.wikimedia.org/wiki/File:Paul_Syverson.jpeg), public domain</span>
 
 ---
 
@@ -317,9 +321,9 @@ There are [dozens more codes](https://developer.mozilla.org/en-US/docs/Web/HTTP/
 
 ![bg right:35%](examples/images/rob-mccool.jpg)
 
-The first servers only sent files, and a file is the same for everyone. That's a **static** page. 
+The first servers only sent files, and a file is the same for everyone. That's a **static** page.
 
-In 1993, a new standard called **CGI** let a server run a program instead of sending a file. The server handed the program the request, and sent back whatever page the program printed [[17]](#37). That's a **dynamic** page. 
+In 1993, a new standard called **CGI** let a server run a program instead of sending a file. The server handed the program the request, and sent back whatever page the program printed [[18]](#37). That's a **dynamic** page.
 
 To make a page for you, the server needs to know who you are and what you follow. Where does it keep all that?
 
@@ -327,7 +331,7 @@ To make a page for you, the server needs to know who you are and what you follow
 
 ---
 
-## Data Storage 
+## Data Storage
 
 ![w:1080](examples/diagrams/database.svg)
 
@@ -374,7 +378,7 @@ A **load balancer** spreads requests over many servers, each running the same pr
 
 ![w:940](examples/diagrams/page-or-data.svg)
 
-With [server-side rendering](../08-js-intro/lecture.html#8), any change meant a new page. Gmail (2004) and Google Maps (2005) asked the server for only what changed, and [put it on the page](../13-js-forms-dom/lecture.html#34) [[18]](#37).
+With [server-side rendering](../08-js-intro/lecture.html#8), any change meant a new page. Gmail (2004) and Google Maps (2005) asked the server for only what changed, and [put it on the page](../13-js-forms-dom/lecture.html#34) [[19]](#37).
 
 A server that answers with data instead of pages is called a **web API**. A weather company's website, phone app, and smart speaker can all ask the same one.
 
@@ -390,15 +394,15 @@ A server that answers with data instead of pages is called a **web API**. A weat
 
 <div class="references">
 
-[1] S. Levy, *Hackers: Heroes of the Computer Revolution*. Garden City, NY, USA: Anchor Press/Doubleday, 1984.
+[1] S. Levy, _Hackers: Heroes of the Computer Revolution_. Garden City, NY, USA: Anchor Press/Doubleday, 1984.
 
 [2] J. McCarthy, "A time sharing operator program for our projected IBM 709," memorandum to P. M. Morse, Jan. 1, 1959. [Online]. Available: [https://www-formal.stanford.edu/jmc/history/timesharing-memo/timesharing-memo.html](https://www-formal.stanford.edu/jmc/history/timesharing-memo/timesharing-memo.html)
 
-[3] F. J. Corbató, M. Merwin-Daggett, and R. C. Daley, "An experimental time-sharing system," in *Proc. Spring Joint Comput. Conf.*, New York, NY, USA: ACM, 1962, pp. 335–344, doi: [10.1145/1460833.1460871](https://doi.org/10.1145/1460833.1460871).
+[3] F. J. Corbató, M. Merwin-Daggett, and R. C. Daley, "An experimental time-sharing system," in _Proc. Spring Joint Comput. Conf._, New York, NY, USA: ACM, 1962, pp. 335–344, doi: [10.1145/1460833.1460871](https://doi.org/10.1145/1460833.1460871).
 
-[4] D. Walden and T. Van Vleck, Eds., *The Compatible Time-Sharing System (1961–1973): Fiftieth Anniversary Commemorative Overview*. Washington, DC, USA: IEEE Comput. Soc., 2011. [Online]. Available: [https://history.computer.org/pubs/2011-06-ctss.pdf](https://history.computer.org/pubs/2011-06-ctss.pdf)
+[4] D. Walden and T. Van Vleck, Eds., _The Compatible Time-Sharing System (1961–1973): Fiftieth Anniversary Commemorative Overview_. Washington, DC, USA: IEEE Comput. Soc., 2011. [Online]. Available: [https://history.computer.org/pubs/2011-06-ctss.pdf](https://history.computer.org/pubs/2011-06-ctss.pdf)
 
-[5] "DARPA," *Wikipedia*. [Online]. Available: [https://en.wikipedia.org/wiki/DARPA](https://en.wikipedia.org/wiki/DARPA) (accessed Nov. 28, 2026).
+[5] "DARPA," _Wikipedia_. [Online]. Available: [https://en.wikipedia.org/wiki/DARPA](https://en.wikipedia.org/wiki/DARPA) (accessed Nov. 28, 2026).
 
 [6] R. Taylor, "An interview with Robert Taylor," interviewed by W. Aspray, Charles Babbage Inst., Univ. of Minnesota, Minneapolis, MN, USA, OH 154, Feb. 28, 1989. [Online]. Available: [https://conservancy.umn.edu/server/api/core/bitstreams/98f38a6e-c912-4146-8437-ec922687f0fb/content](https://conservancy.umn.edu/server/api/core/bitstreams/98f38a6e-c912-4146-8437-ec922687f0fb/content)
 
@@ -412,15 +416,15 @@ A server that answers with data instead of pages is called a **web API**. A weat
 
 [7] R. W. Taylor, "Oral history of Robert (Bob) W. Taylor," interviewed by P. McJones, Computer History Museum, Mountain View, CA, USA, CHM Ref. X5059.2009, Oct. 2008. [Online]. Available: [https://archive.computerhistory.org/resources/access/text/2013/05/102702015-05-01-acc.pdf](https://archive.computerhistory.org/resources/access/text/2013/05/102702015-05-01-acc.pdf)
 
-[8] "ARPANET," *Wikipedia*. [Online]. Available: [https://en.wikipedia.org/wiki/ARPANET](https://en.wikipedia.org/wiki/ARPANET) (accessed Nov. 28, 2026).
+[8] "ARPANET," _Wikipedia_. [Online]. Available: [https://en.wikipedia.org/wiki/ARPANET](https://en.wikipedia.org/wiki/ARPANET) (accessed Nov. 28, 2026).
 
 [9] "Internet history of 1960s," Computer History Museum. [Online]. Available: [https://www.computerhistory.org/internethistory/1960s/](https://www.computerhistory.org/internethistory/1960s/) (accessed Nov. 28, 2026).
 
-[10] "Elizabeth J. Feinler," *Wikipedia*. [Online]. Available: [https://en.wikipedia.org/wiki/Elizabeth_J._Feinler](https://en.wikipedia.org/wiki/Elizabeth_J._Feinler) (accessed Nov. 28, 2026).
+[10] "Elizabeth J. Feinler," _Wikipedia_. [Online]. Available: [https://en.wikipedia.org/wiki/Elizabeth_J._Feinler](https://en.wikipedia.org/wiki/Elizabeth_J._Feinler) (accessed Nov. 28, 2026).
 
 [11] P. Mockapetris, "Domain names: Concepts and facilities," RFC 882, Nov. 1983. [Online]. Available: [https://www.rfc-editor.org/rfc/rfc882.html](https://www.rfc-editor.org/rfc/rfc882.html)
 
-[12] B. M. Leiner *et al.*, "A brief history of the Internet," *ACM SIGCOMM Comput. Commun. Rev.*, vol. 39, no. 5, pp. 22–31, Oct. 2009, doi: [10.1145/1629607.1629613](https://doi.org/10.1145/1629607.1629613). [Online]. Available: [https://www.internetsociety.org/internet/history-internet/brief-history-internet/](https://www.internetsociety.org/internet/history-internet/brief-history-internet/)
+[12] B. M. Leiner _et al._, "A brief history of the Internet," _ACM SIGCOMM Comput. Commun. Rev._, vol. 39, no. 5, pp. 22–31, Oct. 2009, doi: [10.1145/1629607.1629613](https://doi.org/10.1145/1629607.1629613). [Online]. Available: [https://www.internetsociety.org/internet/history-internet/brief-history-internet/](https://www.internetsociety.org/internet/history-internet/brief-history-internet/)
 
 </div>
 
@@ -434,12 +438,14 @@ A server that answers with data instead of pages is called a **web API**. A weat
 
 [14] T. Berners-Lee, "Information management: A proposal," CERN, Geneva, Switzerland, Mar. 1989. [Online]. Available: [https://www.w3.org/History/1989/proposal.html](https://www.w3.org/History/1989/proposal.html)
 
-[15] J. Gillies, "Inventing the web," *symmetry*, Nov. 1, 2005. [Online]. Available: [https://web.archive.org/web/20160324051401/http://www.symmetrymagazine.org/article/november-2005/inventing-the-web](https://web.archive.org/web/20160324051401/http://www.symmetrymagazine.org/article/november-2005/inventing-the-web)
+[15] J. Gillies, "Inventing the web," _symmetry_, Nov. 1, 2005. [Online]. Available: [https://web.archive.org/web/20160324051401/http://www.symmetrymagazine.org/article/november-2005/inventing-the-web](https://web.archive.org/web/20160324051401/http://www.symmetrymagazine.org/article/november-2005/inventing-the-web)
 
 [16] "A short history of the Web," CERN. [Online]. Available: [https://home.cern/science/computing/the-birth-of-the-web/short-history-web/](https://home.cern/science/computing/the-birth-of-the-web/short-history-web/) (accessed Nov. 28, 2026).
 
-[17] "Common Gateway Interface," *Wikipedia*. [Online]. Available: [https://en.wikipedia.org/wiki/Common_Gateway_Interface](https://en.wikipedia.org/wiki/Common_Gateway_Interface) (accessed Nov. 28, 2026).
+[17] R. Dingledine, N. Mathewson, and P. Syverson, "Tor: The second-generation onion router," in _Proc. 13th USENIX Secur. Symp._, San Diego, CA, USA, 2004, pp. 303–320. [Online]. Available: [https://www.usenix.org/legacy/event/sec04/tech/dingledine.html](https://www.usenix.org/legacy/event/sec04/tech/dingledine.html)
 
-[18] J. J. Garrett, "Ajax: A new approach to web applications," Adaptive Path, Feb. 18, 2005. [Online]. Available: [https://web.archive.org/web/20150910072359/http://adaptivepath.org/ideas/ajax-new-approach-web-applications/](https://web.archive.org/web/20150910072359/http://adaptivepath.org/ideas/ajax-new-approach-web-applications/)
+[18] "Common Gateway Interface," _Wikipedia_. [Online]. Available: [https://en.wikipedia.org/wiki/Common_Gateway_Interface](https://en.wikipedia.org/wiki/Common_Gateway_Interface) (accessed Nov. 28, 2026).
+
+[19] J. J. Garrett, "Ajax: A new approach to web applications," Adaptive Path, Feb. 18, 2005. [Online]. Available: [https://web.archive.org/web/20150910072359/http://adaptivepath.org/ideas/ajax-new-approach-web-applications/](https://web.archive.org/web/20150910072359/http://adaptivepath.org/ideas/ajax-new-approach-web-applications/)
 
 </div>
