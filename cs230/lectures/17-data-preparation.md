@@ -187,23 +187,17 @@ plt.show()
 df = pd.read_csv(orders_url)
 df["quantity"] = pd.to_numeric(df["quantity"], errors="coerce")
 df.loc[df["quantity"] < 1, "quantity"] = None
-print(df[["order_id", "quantity"]])
+print(df["quantity"].head())
 ```
 
-```
-   order_id  quantity
-0      1001       2.0
-1      1002       1.0
-2      1003       1.0
-3      1004       NaN
-4      1005       NaN
-5      1006       1.0
-6      1006       1.0
-7      1007       2.0
-8      1008      20.0
-```
+<pre><code>0    2.0
+1    1.0
+2    1.0
+3    <strong>NaN</strong>
+4    NaN
+Name: quantity, dtype: float64</code></pre>
 
-No one orders fewer than one drink, but `-1` is a number, so `to_numeric` kept it. [`loc[rows, column]`](15-pandas.html#36) takes a Series of `True` and `False` for the rows, so this sets each quantity under 1 to missing, and `None` is stored as `NaN`. Two sets of brackets, `df["quantity"][...] = None`, change a copy and leave `df` alone.
+`-1` is a number, so `to_numeric` kept it, but no one orders fewer than one drink. [`loc[rows, column]`](15-pandas.html#36) sets `quantity` to missing in each row marked `True`. Two sets of brackets, `df["quantity"][...] = None`, change a copy and leave `df` alone.
 
 ---
 
@@ -249,9 +243,9 @@ Drinks sold: 8.0
 
 ```python
 df = pd.read_csv(orders_url)
-quantity = pd.to_numeric(df["quantity"], errors="coerce")
-good = quantity[(quantity >= 1) & (quantity <= 10)]
-print(f"Drinks sold: {good.sum()}")
+df["quantity"] = pd.to_numeric(df["quantity"], errors="coerce")
+df = df[(df["quantity"] >= 1) & (df["quantity"] <= 10)]
+print(f"Drinks sold: {df['quantity'].sum()}")
 ```
 
 `NaN` fails every comparison, so `two` drops out along with `-1` and `20`. Order 1006 counts twice, which [Key Fields](#47) fixes.
@@ -299,7 +293,7 @@ print(df[["order_id", "date"]])
 8      1008 2026-09-04
 ```
 
-**`NaT`**, "not a time," marks a missing date, as `NaN` marks a missing number. `isna` marks both.
+**`NaT`**, "not a time," marks a missing date, as `NaN` marks a missing number. `isna` works for both.
 
 ---
 
@@ -309,20 +303,16 @@ print(df[["order_id", "date"]])
 df = pd.read_csv(orders_url)
 df["date"] = pd.to_datetime(df["date"], errors="coerce")
 df["day"] = df["date"].dt.day_name()
-print(df[["order_id", "date", "day"]])
+print(df[["order_id", "date", "day"]].tail())
 ```
 
 ```
-   order_id       date        day
-0      1001 2026-09-01    Tuesday
-1      1002 2026-09-01    Tuesday
-2      1003 2026-09-02  Wednesday
-3      1004 2026-09-02  Wednesday
-4      1005        NaT        NaN
-5      1006 2026-09-03   Thursday
-6      1006 2026-09-03   Thursday
-7      1007 2062-09-04     Monday
-8      1008 2026-09-04     Friday
+   order_id       date       day
+4      1005        NaT       NaN
+5      1006 2026-09-03  Thursday
+6      1006 2026-09-03  Thursday
+7      1007 2062-09-04    Monday
+8      1008 2026-09-04    Friday
 ```
 
 `.dt` runs a date method on every value, as [`.str`](15-pandas.html#55) runs a string method. `.dt.year`, `.dt.month`, and `.dt.day` give the parts as numbers, with no parentheses.
@@ -374,12 +364,14 @@ dtype: str
 
 ---
 
-## Problem: Orders by Day
+## Orders by Day
 
 <div class="cols">
 <div>
 
-Read `orders.csv` from the web and draw a bar chart of how many orders there are on each day of the week. Leave out dates outside September 2026, with flat day names, `Orders` up the side, and nothing named along the bottom.
+- Count the orders on each day of the week
+- Keep only orders from year 2026 and month 9
+- Draw the counts as a bar chart with flat day names, `Orders` up the side, and nothing named along the bottom
 
 </div>
 <div>
@@ -391,19 +383,20 @@ Read `orders.csv` from the web and draw a bar chart of how many orders there are
 
 ---
 
-## Solution: Orders by Day
+## Orders by Day: The Code
 
 ```python
 df = pd.read_csv(orders_url)
 df["date"] = pd.to_datetime(df["date"], errors="coerce")
-september = df[df["date"].between("2026-09-01", "2026-09-30")]
+date = df["date"].dt
+september = df[(date.year == 2026) & (date.month == 9)]
 
 counts = september["date"].dt.day_name().value_counts()
 counts.plot(kind="bar", rot=0, xlabel="", ylabel="Orders")
 plt.show()
 ```
 
-[`value_counts`](15-pandas.html#69) counts each day name, and its index becomes the names along the bottom. Thursday's 2 counts order 1006 twice.
+`september` keeps the orders from year 2026 and month 9. Order 1007's 2062-09-04 is in month 9 too, so checking the month alone would keep it. [`value_counts`](15-pandas.html#69) counts each day name, and its index becomes the names along the bottom. Thursday's 2 counts order 1006 twice.
 
 ---
 
