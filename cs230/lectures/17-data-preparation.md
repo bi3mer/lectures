@@ -30,8 +30,9 @@ print(df)
 4      1005  2026-09-31  Mia Kim    cocoa   small      two   2.50   5.00
 5      1006  2026-09-03  Bo Chen    latte     med        1   4.25   4.25
 6      1006  2026-09-03  Bo Chen    latte     med        1   4.25   4.25
-7      1007  2062-09-04   Tom Ng   COFFEE     NaN        2   3.25   6.50
-8      1009  2026-09-04  Raj Rao      tea  medium       20   2.75   5.50
+7      1006  2026-09-03  Bo Chen    latte     med        1   4.26   4.26
+8      1007  2062-09-04   Tom Ng   COFFEE     NaN        2   3.25   6.50
+9      1009  2026-09-04  Raj Rao      tea  medium       20   2.75   5.50
 ```
 
 <div class="footnote">The slides going forward leave out <code>orders_url</code> and the two <code>import</code> lines.</div>
@@ -44,9 +45,9 @@ print(df)
 - [Dates](#15): September 31 does not exist, and 2062 has not happened yet
 - [Strings](#29): `Tea`, `" latte "`, and `COFFEE` add stray capitals and spaces to drink names, and one price is `$4.75`
 - [Categories](#41): the sizes include `Large`, `med`, and a blank
-- [Key Fields](#49): order 1006 appears twice
-- [Consistency](#56): 20 teas at 2.75 each do not cost 5.50
-- [Missing Rows](#61): order 1008 has no row
+- [Key Fields](#49): order 1006 appears three times
+- [Consistency](#57): 20 teas at 2.75 each do not cost 5.50
+- [Missing Rows](#62): order 1008 has no row
 
 **Data preparation** is finding and fixing problems like these before we use a table
 
@@ -216,8 +217,9 @@ print(df.dropna(subset=["quantity"]))
 2      1003  2026-09-02  Raj Rao   latte    large       1.0  $4.75   4.75
 5      1006  2026-09-03  Bo Chen    latte     med       1.0   4.25   4.25
 6      1006  2026-09-03  Bo Chen    latte     med       1.0   4.25   4.25
-7      1007  2062-09-04   Tom Ng   COFFEE     NaN       2.0   3.25   6.50
-8      1009  2026-09-04  Raj Rao      tea  medium      20.0   2.75   5.50
+7      1006  2026-09-03  Bo Chen    latte     med       1.0   4.26   4.26
+8      1007  2062-09-04   Tom Ng   COFFEE     NaN       2.0   3.25   6.50
+9      1009  2026-09-04  Raj Rao      tea  medium      20.0   2.75   5.50
 ```
 
 `subset` makes [`dropna`](15-pandas.html#61) check only the listed columns. Without it, order 1007 would go too, for its blank `size`.
@@ -233,7 +235,7 @@ print(df.dropna(subset=["quantity"]))
 ```
 
 ```
-Drinks sold: 8.0
+Drinks sold: 9.0
 ```
 
 ---
@@ -247,7 +249,7 @@ df = df[(df["quantity"] >= 1) & (df["quantity"] <= 10)]
 print(f"Drinks sold: {df['quantity'].sum()}")
 ```
 
-`NaN` fails every comparison, so `two` drops out along with `-1` and `20`. Order 1006 counts twice, which [Key Fields](#49) fixes.
+`NaN` fails every comparison, so `two` drops out along with `-1` and `20`. Order 1006 counts three times, which [Key Fields](#49) fixes.
 
 ---
 
@@ -288,8 +290,9 @@ print(df[["order_id", "date"]])
 4      1005        NaT
 5      1006 2026-09-03
 6      1006 2026-09-03
-7      1007 2062-09-04
-8      1009 2026-09-04
+7      1006 2026-09-03
+8      1007 2062-09-04
+9      1009 2026-09-04
 ```
 
 **`NaT`**, "not a time," marks a missing date, as `NaN` marks a missing number. `isna` works for both.
@@ -307,11 +310,11 @@ print(df[["order_id", "date", "day"]].tail())
 
 ```
    order_id       date       day
-4      1005        NaT       NaN
 5      1006 2026-09-03  Thursday
 6      1006 2026-09-03  Thursday
-7      1007 2062-09-04    Monday
-8      1009 2026-09-04    Friday
+7      1006 2026-09-03  Thursday
+8      1007 2062-09-04    Monday
+9      1009 2026-09-04    Friday
 ```
 
 `.dt` runs a date method on every value, as [`.str`](15-pandas.html#55) runs a string method. `.dt.year`, `.dt.month`, and `.dt.day` give the parts as numbers, with no parentheses.
@@ -344,7 +347,7 @@ print(df[~september])
 ```
    order_id       date customer    item   size quantity price  total
 4      1005        NaT  Mia Kim   cocoa  small      two  2.50    5.0
-7      1007 2062-09-04   Tom Ng  COFFEE    NaN        2  3.25    6.5
+8      1007 2062-09-04   Tom Ng  COFFEE    NaN        2  3.25    6.5
 ```
 
 2062-09-04 is a real date, so `to_datetime` let it through. `between` checks a range, both ends included, and is `False` for `NaT`, so [`~`](15-pandas.html#50) finds both bad dates.
@@ -413,7 +416,7 @@ september = df[(date.year == 2026) & (date.month == 9)]
 counts = september["date"].dt.day_name().value_counts()
 ```
 
-`day_name` gives each date's day, and [`value_counts`](15-pandas.html#69) counts each day name. Thursday's 2 counts order 1006 twice.
+`day_name` gives each date's day, and [`value_counts`](15-pandas.html#69) counts each day name. Thursday's 3 counts order 1006 three times.
 
 ---
 
@@ -540,8 +543,9 @@ print(df["price"])
 4     2.50
 5     4.25
 6     4.25
-7     3.25
-8     2.75
+7     4.26
+8     3.25
+9     2.75
 Name: price, dtype: str
 ```
 
@@ -649,8 +653,9 @@ print(df["size"])
 4     small
 5       med
 6       med
-7       NaN
-8    medium
+7       med
+8       NaN
+9    medium
 Name: size, dtype: str
 ```
 
@@ -740,7 +745,7 @@ print(df["size"].value_counts())
 
 ```
 size
-medium    5
+medium    6
 small     2
 large     2
 Name: count, dtype: int64
@@ -784,16 +789,35 @@ plt.show()
 
 ---
 
+## Dropping Repeated Rows: `drop_duplicates`
+
+```python
+df = pd.read_csv(orders_url)
+df = df.drop_duplicates()
+print(df[df["order_id"] == 1006])
+```
+
+```
+   order_id        date customer   item size quantity price  total
+5      1006  2026-09-03  Bo Chen  latte  med        1  4.25   4.25
+7      1006  2026-09-03  Bo Chen  latte  med        1  4.26   4.26
+```
+
+`drop_duplicates` drops each row that matches an earlier row in every column, so row 6, an exact copy of row 5, is gone. Row 7 differs only in price, so it stays, and order 1006 still has two rows.
+
+---
+
 ## What Is a Key Field?
 
 ```python
 df = pd.read_csv(orders_url)
+df = df.drop_duplicates()
 print(df["order_id"].is_unique)   # False
 print(df["order_id"].nunique())   # 8
 print(len(df))                    # 9
 ```
 
-A **key field** is a column whose value is different in every row, so each value names exactly one row, as a [dictionary key](12-dictionaries.html#2) names one value. `is_unique` is `True` when no value repeats, and `nunique` counts the different values: 9 rows hold only 8 ids.
+A **key field** is a column where `is_unique` is `True`. This means that there are no repeated values. `order_id` is not a key field, but it should be.
 
 ---
 
@@ -801,29 +825,30 @@ A **key field** is a column whose value is different in every row, so each value
 
 ```python
 df = pd.read_csv(orders_url)
+df = df.drop_duplicates()
 print(df[df["order_id"].duplicated(keep=False)])
 ```
 
 ```
    order_id        date customer   item size quantity price  total
 5      1006  2026-09-03  Bo Chen  latte  med        1  4.25   4.25
-6      1006  2026-09-03  Bo Chen  latte  med        1  4.25   4.25
+7      1006  2026-09-03  Bo Chen  latte  med        1  4.26   4.26
 ```
 
 `duplicated` marks each row whose value appeared in an earlier row. `keep=False` marks every copy, so both 1006 rows show.
 
 ---
 
-## Dropping Repeated Rows: `drop_duplicates`
+## Dropping by Key: `subset`
 
 ```python
 df = pd.read_csv(orders_url)
-df = df.drop_duplicates()
+df = df.drop_duplicates(subset="order_id")
 print(len(df))                    # 8
 print(df["order_id"].is_unique)   # True
 ```
 
-`drop_duplicates` drops each row that matches an earlier row in every column. Two different orders that share an id both stay, and one of them needs a new id.
+With [`subset`](#12), `drop_duplicates` compares only `order_id` and keeps the first row with each id, so the 4.26 row goes. Check which row is right before dropping, since `drop_duplicates` keeps the first one without looking.
 
 ---
 
@@ -831,7 +856,7 @@ print(df["order_id"].is_unique)   # True
 
 ```python
 df = pd.read_csv(orders_url)
-df = df.drop_duplicates().set_index("order_id")
+df = df.drop_duplicates(subset="order_id").set_index("order_id")
 print(df.loc[1006])
 ```
 
@@ -895,7 +920,7 @@ print(df[df["total"] != expected])
 ```
    order_id        date customer   item    size  quantity  price  total
 4      1005  2026-09-31  Mia Kim  cocoa   small       NaN   2.50    5.0
-8      1009  2026-09-04  Raj Rao    tea  medium      20.0   2.75    5.5
+9      1009  2026-09-04  Raj Rao    tea  medium      20.0   2.75    5.5
 ```
 
 `round(2)` keeps float math like `3 * 1.10`, which gives `3.3000000000000003`, from counting as a mismatch. `NaN` equals nothing, so order 1005 shows up too. Order 1004 does not, since `-1 * 3.50` is its total, so this check cannot replace the [range check](#11).
@@ -941,8 +966,9 @@ Given a Series, [`fillna`](#47) fills each missing value from the same row, so o
 4      1005       2.0   2.50   5.00
 5      1006       1.0   4.25   4.25
 6      1006       1.0   4.25   4.25
-7      1007       2.0   3.25   6.50
-8      1009       2.0   2.75   5.50
+7      1006       1.0   4.26   4.26
+8      1007       2.0   3.25   6.50
+9      1009       2.0   2.75   5.50
 ```
 
 ---
