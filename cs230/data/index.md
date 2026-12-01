@@ -1774,7 +1774,7 @@ date,precipitation,temp_max,temp_min,wind,weather
 
 ## The `data/preparation` Folder
 
-From [Pandas for Data Preparation](../lectures/17-data-preparation.html), which reads these files from the course's GitHub repository. They are not in `data.zip`. The café and its orders are made up, with mistakes put in on purpose for the deck to find and fix.
+From [Pandas for Data Preparation](../lectures/17-data-preparation.html), which reads these files from the course's GitHub repository. They are not in `data.zip`. The cafe and its orders are made up, with mistakes put in on purpose for the deck to find and fix.
 
 <details>
 <summary><code>customers.csv</code><a class="download" href="preparation/customers.csv" download title="Download customers.csv" aria-label="Download customers.csv"><svg><use href="#download-icon" /></svg></a></summary>

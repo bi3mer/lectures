@@ -23,15 +23,15 @@ print(df)
 
 ```
    order_id        date customer     item    size quantity  price  total
-0      1001  2026-09-01      C01   coffee   small        2   3.00   6.00
-1      1002  2026-09-01      C02      Tea  medium        1   2.75   2.75
-2      1003  2026-09-02      C03   latte    large        1  $4.75   4.75
-3      1004  2026-09-02      C01   coffee   Large       -1   3.50  -3.50
-4      1005  2026-09-31      C04    cocoa   small      two   2.50   5.00
-5      1006  2026-09-03      C02    latte     med        1   4.25   4.25
-6      1006  2026-09-03      C02    latte     med        1   4.25   4.25
-7      1007  2062-09-04      C05   COFFEE     NaN        2   3.25   6.50
-8      1008  2026-09-04      C03      tea  medium       20   2.75   5.50
+0      1001  2026-09-01  Ann Lee   coffee   small        2   3.00   6.00
+1      1002  2026-09-01  Bo Chen      Tea  medium        1   2.75   2.75
+2      1003  2026-09-02  Raj Rao   latte    large        1  $4.75   4.75
+3      1004  2026-09-02  Ann Lee   coffee   Large       -1   3.50  -3.50
+4      1005  2026-09-31  Mia Kim    cocoa   small      two   2.50   5.00
+5      1006  2026-09-03  Bo Chen    latte     med        1   4.25   4.25
+6      1006  2026-09-03  Bo Chen    latte     med        1   4.25   4.25
+7      1007  2062-09-04   Tom Ng   COFFEE     NaN        2   3.25   6.50
+8      1009  2026-09-04  Raj Rao      tea  medium       20   2.75   5.50
 ```
 
 <div class="footnote">The slides going forward leave out <code>orders_url</code> and the two <code>import</code> lines.</div>
@@ -44,9 +44,9 @@ print(df)
 - [Dates](#15): September 31 does not exist, and 2062 has not happened yet
 - [Strings](#29): `Tea`, `" latte "`, and `COFFEE` add stray capitals and spaces to drink names, and one price is `$4.75`
 - [Categories](#41): the sizes include `Large`, `med`, and a blank
-- [Key Fields](#52): order 1006 appears twice
-- [Consistency](#59): 20 teas at 2.75 each do not cost 5.50
-- [Missing Rows](#64): customer C05 has no row in a file we read later
+- [Key Fields](#49): order 1006 appears twice
+- [Consistency](#56): 20 teas at 2.75 each do not cost 5.50
+- [Missing Rows](#61): order 1008 has no row
 
 **Data preparation** is finding and fixing problems like these before we use a table
 
@@ -106,14 +106,13 @@ Which is caused by row 4:
 
 <pre><code>order_id          1005
 date        2026-09-31
-customer           C04
+customer       Mia Kim
 item             cocoa
 size             small
 <strong>quantity           two</strong>
 price             2.50
 total              5.0
 Name: 4, dtype: object</code></pre>
-
 
 ---
 
@@ -212,13 +211,13 @@ print(df.dropna(subset=["quantity"]))
 
 ```
    order_id        date customer     item    size  quantity  price  total
-0      1001  2026-09-01      C01   coffee   small       2.0   3.00   6.00
-1      1002  2026-09-01      C02      Tea  medium       1.0   2.75   2.75
-2      1003  2026-09-02      C03   latte    large       1.0  $4.75   4.75
-5      1006  2026-09-03      C02    latte     med       1.0   4.25   4.25
-6      1006  2026-09-03      C02    latte     med       1.0   4.25   4.25
-7      1007  2062-09-04      C05   COFFEE     NaN       2.0   3.25   6.50
-8      1008  2026-09-04      C03      tea  medium      20.0   2.75   5.50
+0      1001  2026-09-01  Ann Lee   coffee   small       2.0   3.00   6.00
+1      1002  2026-09-01  Bo Chen      Tea  medium       1.0   2.75   2.75
+2      1003  2026-09-02  Raj Rao   latte    large       1.0  $4.75   4.75
+5      1006  2026-09-03  Bo Chen    latte     med       1.0   4.25   4.25
+6      1006  2026-09-03  Bo Chen    latte     med       1.0   4.25   4.25
+7      1007  2062-09-04   Tom Ng   COFFEE     NaN       2.0   3.25   6.50
+8      1009  2026-09-04  Raj Rao      tea  medium      20.0   2.75   5.50
 ```
 
 `subset` makes [`dropna`](15-pandas.html#61) check only the listed columns. Without it, order 1007 would go too, for its blank `size`.
@@ -248,7 +247,7 @@ df = df[(df["quantity"] >= 1) & (df["quantity"] <= 10)]
 print(f"Drinks sold: {df['quantity'].sum()}")
 ```
 
-`NaN` fails every comparison, so `two` drops out along with `-1` and `20`. Order 1006 counts twice, which [Key Fields](#52) fixes.
+`NaN` fails every comparison, so `two` drops out along with `-1` and `20`. Order 1006 counts twice, which [Key Fields](#49) fixes.
 
 ---
 
@@ -290,7 +289,7 @@ print(df[["order_id", "date"]])
 5      1006 2026-09-03
 6      1006 2026-09-03
 7      1007 2062-09-04
-8      1008 2026-09-04
+8      1009 2026-09-04
 ```
 
 **`NaT`**, "not a time," marks a missing date, as `NaN` marks a missing number. `isna` works for both.
@@ -312,7 +311,7 @@ print(df[["order_id", "date", "day"]].tail())
 5      1006 2026-09-03  Thursday
 6      1006 2026-09-03  Thursday
 7      1007 2062-09-04    Monday
-8      1008 2026-09-04    Friday
+8      1009 2026-09-04    Friday
 ```
 
 `.dt` runs a date method on every value, as [`.str`](15-pandas.html#55) runs a string method. `.dt.year`, `.dt.month`, and `.dt.day` give the parts as numbers, with no parentheses.
@@ -321,15 +320,15 @@ print(df[["order_id", "date", "day"]].tail())
 
 ## Common `.dt` Methods
 
-| Name | What it does |
-|------|--------------|
-| [`.dt.year`](https://pandas.pydata.org/docs/reference/api/pandas.Series.dt.year.html) | Gives the year as a number |
-| [`.dt.month`](https://pandas.pydata.org/docs/reference/api/pandas.Series.dt.month.html) | Gives the month as a number, 1 to 12 |
-| [`.dt.day`](https://pandas.pydata.org/docs/reference/api/pandas.Series.dt.day.html) | Gives the day of the month, 1 to 31 |
-| [`.dt.day_name()`](https://pandas.pydata.org/docs/reference/api/pandas.Series.dt.day_name.html) | Gives the name of the day, such as `Monday` |
+| Name                                                                                                | What it does                                 |
+| --------------------------------------------------------------------------------------------------- | -------------------------------------------- |
+| [`.dt.year`](https://pandas.pydata.org/docs/reference/api/pandas.Series.dt.year.html)               | Gives the year as a number                   |
+| [`.dt.month`](https://pandas.pydata.org/docs/reference/api/pandas.Series.dt.month.html)             | Gives the month as a number, 1 to 12         |
+| [`.dt.day`](https://pandas.pydata.org/docs/reference/api/pandas.Series.dt.day.html)                 | Gives the day of the month, 1 to 31          |
+| [`.dt.day_name()`](https://pandas.pydata.org/docs/reference/api/pandas.Series.dt.day_name.html)     | Gives the name of the day, such as `Monday`  |
 | [`.dt.month_name()`](https://pandas.pydata.org/docs/reference/api/pandas.Series.dt.month_name.html) | Gives the name of the month, such as `March` |
-| [`.dt.dayofweek`](https://pandas.pydata.org/docs/reference/api/pandas.Series.dt.dayofweek.html) | Gives the day of the week, Monday as 0 |
-| [`.dt.quarter`](https://pandas.pydata.org/docs/reference/api/pandas.Series.dt.quarter.html) | Gives the quarter of the year, 1 to 4 |
+| [`.dt.dayofweek`](https://pandas.pydata.org/docs/reference/api/pandas.Series.dt.dayofweek.html)     | Gives the day of the week, Monday as 0       |
+| [`.dt.quarter`](https://pandas.pydata.org/docs/reference/api/pandas.Series.dt.quarter.html)         | Gives the quarter of the year, 1 to 4        |
 
 ---
 
@@ -344,8 +343,8 @@ print(df[~september])
 
 ```
    order_id       date customer    item   size quantity price  total
-4      1005        NaT      C04   cocoa  small      two  2.50    5.0
-7      1007 2062-09-04      C05  COFFEE    NaN        2  3.25    6.5
+4      1005        NaT  Mia Kim   cocoa  small      two  2.50    5.0
+7      1007 2062-09-04   Tom Ng  COFFEE    NaN        2  3.25    6.5
 ```
 
 2062-09-04 is a real date, so `to_datetime` let it through. `between` checks a range, both ends included, and is `False` for `NaT`, so [`~`](15-pandas.html#50) finds both bad dates.
@@ -355,10 +354,10 @@ print(df[~september])
 ## Problem: What Is the Output?
 
 ```python
-dates = pd.Series(["2026-02-28", "2026-02-29", "2028-02-29"])
+dates = pd.Series(["2024-02-29", "2026-02-29", "2028-02-29"])
 dates = pd.to_datetime(dates, errors="coerce")
 
-print(dates.dt.day_name())
+print(dates)
 print(dates.isna().sum())
 ```
 
@@ -367,14 +366,14 @@ print(dates.isna().sum())
 ## Solution: What Is the Output?
 
 ```
-0    Saturday
-1         NaN
-2     Tuesday
-dtype: str
+0   2024-02-29
+1          NaT
+2   2028-02-29
+dtype: datetime64[us]
 1
 ```
 
-2026 is not a leap year, so it has no February 29, and `coerce` gives `NaT`, whose day name is `NaN`. 2028 is a leap year.
+2024 and 2028 are leap years. 2026 is not, so it has no February 29, and `coerce` gives `NaT`.
 
 ---
 
@@ -452,46 +451,105 @@ The index of `counts` gives the names along the bottom. Without `xlabel=""`, the
 
 ## How Many Drinks?
 
-<div class="cols">
-<div>
-
 ```python
 df = pd.read_csv(orders_url)
-counts = df["item"].value_counts()
-
-counts.plot(kind="bar", rot=0)
-plt.show()
+print(df["item"].nunique())
 ```
 
-</div>
-<div>
+```
+7
+```
 
-<img src="../images/viz-prep-items.png" width="460">
-
-</div>
-</div>
-
-The café sells four drinks, but the chart has seven bars. Capital letters split off `Tea` and `COFFEE`, and spaces split one `latte` from the rest.
+The cafe sells four drinks: coffee, tea, latte, and cocoa. `nunique` counts the different values in a column, and it finds seven. Which three are extra?
 
 ---
 
-## Chaining `.str` Methods
+## Seven Drinks
 
 ```python
 df = pd.read_csv(orders_url)
-df["item"] = df["item"].str.strip().str.lower()
 print(list(df["item"].unique()))
 ```
 
 ```
-['coffee', 'tea', 'latte', 'cocoa']
+['coffee', 'Tea', ' latte ', 'cocoa', 'latte', 'COFFEE', 'tea']
 ```
 
-`unique` gives each different value once. Each `.str` method gives back a new Series, so another `.str` can follow it. [`strip` and `lower`](15-pandas.html#55) work as they do on one string.
+`unique` gives each different (aka unique) value once.
 
 ---
 
-## Replacing Text: `.str.replace`
+## Problem: `COFFEE`
+
+`COFFEE` should be `coffee`. How can we fix it and every other drink name like it?
+
+---
+
+## Solution: `COFFEE`
+
+```python
+df = pd.read_csv(orders_url)
+df["item"] = df["item"].str.lower()
+print(list(df["item"].unique()))
+```
+
+```
+['coffee', 'tea', ' latte ', 'cocoa', 'latte']
+```
+
+`Tea` becomes `tea` as well. Five names are left.
+
+---
+
+## Problem: `' latte '`
+
+`' latte '` should be `latte`. How can we fix it and every other drink name like it?
+
+---
+
+## Solution: `' latte '`
+
+```python
+df = pd.read_csv(orders_url)
+df["item"] = df["item"].str.lower().str.strip()
+print(list(df["item"].unique()))
+print(df["item"].nunique())
+```
+
+```
+['coffee', 'tea', 'latte', 'cocoa']
+4
+```
+
+Each `.str` method gives back a new Series, so a second `.str` can follow the first.
+
+---
+
+## Problem: `price`
+
+```python
+df = pd.read_csv(orders_url)
+print(df["price"])
+```
+
+```
+0     3.00
+1     2.75
+2    $4.75
+3     3.50
+4     2.50
+5     4.25
+6     4.25
+7     3.25
+8     2.75
+Name: price, dtype: str
+```
+
+What stops `to_numeric` from turning this column into numbers? How can we fix it?
+
+---
+
+## Solution: `price`
 
 ```python
 df = pd.read_csv(orders_url)
@@ -506,7 +564,7 @@ print(df[["order_id", "price"]].head())
 3      1004   3.50
 4      1005   2.50</code></pre>
 
-`.str.replace` swaps each `$` for nothing, as [`replace`](06-strings-and-format-strings.html#90) does on one string, so `to_numeric` can read order 1003's price. [`errors="coerce"`](#8) would have turned `$4.75` into `NaN`.
+`.str.replace` swaps each `$` for nothing, as [`replace`](06-strings-and-format-strings.html#90) does on one string, so `to_numeric` can read order 1003's price.
 
 ---
 
@@ -519,7 +577,7 @@ print(df[["order_id", "price"]].head())
 
 ```
         price
-item         
+item
 cocoa    2.50
 coffee   3.50
 latte    4.75
@@ -532,124 +590,71 @@ tea      2.75
 
 ```python
 df = pd.read_csv(orders_url)
-df["item"] = df["item"].str.strip().str.lower()
+df["item"] = df["item"].str.lower().str.strip()
 df["price"] = pd.to_numeric(df["price"].str.replace("$", ""))
 print(df.pivot_table(index="item", values="price", aggfunc="max"))
+```
+
+```
+        price
+item
+cocoa    2.50
+coffee   3.50
+latte    4.75
+tea      2.75
 ```
 
 Without `strip` and `lower`, `Tea`, `" latte "`, and `COFFEE` would each get a row of their own in the [pivot table](15-pandas.html#71).
 
 ---
 
-## A Second File: `customers.csv`
-
-```python
-customers_url = "https://raw.githubusercontent.com/bi3mer/lectures/main/cs230/data/preparation/customers.csv"
-customers = pd.read_csv(customers_url)
-print(customers)
-```
-
-```
-  customer            name                email
-0      C01    ada lovelace      ada@example.com
-1      C02    GRACE HOPPER    grace@example.com
-2      C03    Alan Turing      alan.example.com
-3      C04  barbara liskov  barbara@example.com
-4      C06  Linus Torvalds    linus@example.com
-```
-
-The café typed its customer list, [`customers.csv`](https://raw.githubusercontent.com/bi3mer/lectures/main/cs230/data/preparation/customers.csv), by hand, so its names have stray capitals and spaces too. Later slides leave out `customers_url`.
-
----
-
-## Capitalizing Names: `.str.title`
-
-```python
-customers = pd.read_csv(customers_url)
-customers["name"] = customers["name"].str.strip().str.title()
-print(customers)
-```
-
-```
-  customer            name                email
-0      C01    Ada Lovelace      ada@example.com
-1      C02    Grace Hopper    grace@example.com
-2      C03     Alan Turing     alan.example.com
-3      C04  Barbara Liskov  barbara@example.com
-4      C06  Linus Torvalds    linus@example.com
-```
-
-`title` capitalizes the first letter of each word and lowercases the rest. `strip` removes the spaces before `ada` and after `Turing`.
-
----
-
 ## Splitting a Column: `.str.split`
 
 ```python
-customers = pd.read_csv(customers_url)
-customers["name"] = customers["name"].str.strip().str.title()
-parts = customers["name"].str.split(" ", expand=True)
-customers[["first", "last"]] = parts
-print(customers[["first", "last"]])
+df = pd.read_csv(orders_url)
+parts = df["customer"].str.split(" ", expand=True)
+df[["first", "last"]] = parts
+print(df[["customer", "first", "last"]].head())
 ```
 
 ```
-     first      last
-0      Ada  Lovelace
-1    Grace    Hopper
-2     Alan    Turing
-3  Barbara    Liskov
-4    Linus  Torvalds
+  customer first  last
+0  Ann Lee   Ann   Lee
+1  Bo Chen    Bo  Chen
+2  Raj Rao   Raj   Rao
+3  Ann Lee   Ann   Lee
+4  Mia Kim   Mia   Kim
 ```
 
 `expand=True` puts each piece of the [`split`](06-strings-and-format-strings.html#86) in its own column, numbered from 0, and assigning to a list of two names adds both columns.
 
 ---
 
-## Checking for Text: `.str.contains`
-
-```python
-customers = pd.read_csv(customers_url)
-has_at = customers["email"].str.contains("@")
-print(customers[~has_at])
-```
-
-```
-  customer          name             email
-2      C03  Alan Turing   alan.example.com
-```
-
-`.str.contains` marks each value that has the text anywhere in it, as [`in`](06-strings-and-format-strings.html#53) does for one string. It reads symbols like `$` and `.` as a pattern, so add `regex=False` to look for one of those.
-
----
-
-## Problem: What Is the Output?
-
-```python
-names = pd.Series([" mary jackson", "KATHERINE JOHNSON "])
-names = names.str.strip().str.title()
-parts = names.str.split(" ", expand=True)
-
-print(list(names))
-print(list(parts[1]))
-print(list(names.str.contains("john")))
-```
-
----
-
-## Solution: What Is the Output?
-
-```
-['Mary Jackson', 'Katherine Johnson']
-['Jackson', 'Johnson']
-[False, False]
-```
-
-`expand=True` numbers the columns from 0, so `parts[1]` holds the last names. Capital letters count for `contains`, as they do for `in`, so `Johnson` does not have `john` in it.
-
----
-
 ## Categories
+
+---
+
+## The `size` Column
+
+```python
+df = pd.read_csv(orders_url)
+print(df["size"])
+```
+
+```
+0     small
+1    medium
+2     large
+3     Large
+4     small
+5       med
+6       med
+7       NaN
+8    medium
+Name: size, dtype: str
+```
+
+Order 1007 has no size, so `read_csv` gives it `NaN`.
 
 ---
 
@@ -665,23 +670,22 @@ print(df["size"].cat.categories)
 Index(['Large', 'large', 'med', 'medium', 'small'], dtype='str')
 ```
 
-A size should be one of three values. A **category** column can hold only the values in its list of **categories**, and `astype("category")` makes that list from every different value in the column, `Large` and `med` included.
+A **category** is a column type whose values must come from a fixed list, the column's **categories**. The cafe has three sizes, but `astype("category")` builds the list from every different value and finds five. How can we turn `Large` into `large` and `med` into `medium`?
 
 ---
 
-## Replacing Whole Values: `replace`
+## `replace` and `lower`
 
 ```python
 df = pd.read_csv(orders_url)
 df["size"] = df["size"].str.lower().replace("med", "medium")
-print(list(df["size"].unique()))
+df["size"] = df["size"].astype("category")
+print(df["size"].cat.categories)
 ```
 
 ```
-['small', 'medium', 'large', nan]
+Index(['large', 'medium', 'small'], dtype='str')
 ```
-
-`replace`, with no `.str`, swaps a value only when the whole value matches, so `medium` stays `medium`.
 
 ---
 
@@ -691,16 +695,16 @@ print(list(df["size"].unique()))
 df = pd.read_csv(orders_url)
 df["size"] = df["size"].str.lower().replace("med", "medium")
 
-sizes = pd.CategoricalDtype(["small", "medium", "large"], ordered=True)
+sizes = pd.CategoricalDtype(["small", "medium", "large"])
 df["size"] = df["size"].astype(sizes)
-print(list(df["size"].sort_values().unique()))
+print(list(df["size"].unique()))
 ```
 
 ```
 ['small', 'medium', 'large', nan]
 ```
 
-`sort_values` follows the list's order, where alphabetical order would put `large` first. Clean the values first: `astype` turns any value not in the list into `NaN`, with a warning.
+`CategoricalDtype` sets the categories before we look at the data, so the column can hold only `small`, `medium`, and `large`. `astype("category")` instead takes whatever values the data has, typos included.
 
 ---
 
@@ -711,6 +715,7 @@ df = pd.read_csv(orders_url)
 df["size"] = df["size"].str.lower().replace("med", "medium")
 sizes = pd.CategoricalDtype(["small", "medium", "large"], ordered=True)
 df["size"] = df["size"].astype(sizes)
+
 big = df[df["size"] >= "medium"]
 print(list(big["size"].unique()))
 ```
@@ -719,7 +724,7 @@ print(list(big["size"].unique()))
 ['medium', 'large']
 ```
 
-`ordered=True` lets `<` and `>=` compare values by their place in the list, so `>= "medium"` keeps medium and large. Without it, `>=` raises a `TypeError`.
+`ordered=True` allows for comparison of values by their place in the list.
 
 ---
 
@@ -741,7 +746,7 @@ large     2
 Name: count, dtype: int64
 ```
 
-The café's register leaves `size` blank for a medium, so order 1007 belongs in [the last filter](#45). `fillna` puts one value in place of every `NaN`, and in a category column that value must be one of the categories, or pandas raises a `TypeError`.
+Say we want every missing size to be `medium`. `fillna` puts one value in place of every `NaN`, and in a category column that value must be one of the categories, or pandas raises a `TypeError`.
 
 ---
 
@@ -775,65 +780,6 @@ plt.show()
 
 ---
 
-## Problem: What Is the Output?
-
-```python
-typed = pd.Series(["small", "med", "medium"])
-
-print(list(typed.str.replace("med", "medium")))
-print(list(typed.replace("med", "medium")))
-```
-
----
-
-## Solution: What Is the Output?
-
-```
-['small', 'medium', 'mediumium']
-['small', 'medium', 'medium']
-```
-
-`.str.replace` swaps `med` wherever it appears, even inside `medium`. `replace` swaps only a value that is exactly `med`.
-
----
-
-## Problem: Big Drinks
-
-```python
-# Read orders.csv from the web. Clean the sizes, make them an
-# ordered category, and fill the blank size with medium. Then
-# print the orders for a medium or large drink, largest first.
-```
-
-```
-   order_id    size
-2      1003   large
-3      1004   large
-1      1002  medium
-5      1006  medium
-6      1006  medium
-7      1007  medium
-8      1008  medium
-```
-
----
-
-## Solution: Big Drinks
-
-```python
-df = pd.read_csv(orders_url)
-df["size"] = df["size"].str.lower().replace("med", "medium")
-sizes = pd.CategoricalDtype(["small", "medium", "large"], ordered=True)
-df["size"] = df["size"].astype(sizes).fillna("medium")
-
-big = df[df["size"] >= "medium"]
-print(big[["order_id", "size"]].sort_values("size", ascending=False))
-```
-
-Order 1007 makes the list only because `fillna` runs before the comparison.
-
----
-
 ## Key Fields
 
 ---
@@ -860,8 +806,8 @@ print(df[df["order_id"].duplicated(keep=False)])
 
 ```
    order_id        date customer   item size quantity price  total
-5      1006  2026-09-03      C02  latte  med        1  4.25   4.25
-6      1006  2026-09-03      C02  latte  med        1  4.25   4.25
+5      1006  2026-09-03  Bo Chen  latte  med        1  4.25   4.25
+6      1006  2026-09-03  Bo Chen  latte  med        1  4.25   4.25
 ```
 
 `duplicated` marks each row whose value appeared in an earlier row. `keep=False` marks every copy, so both 1006 rows show.
@@ -891,7 +837,7 @@ print(df.loc[1006])
 
 ```
 date        2026-09-03
-customer           C02
+customer       Bo Chen
 item             latte
 size               med
 quantity             1
@@ -948,8 +894,8 @@ print(df[df["total"] != expected])
 
 ```
    order_id        date customer   item    size  quantity  price  total
-4      1005  2026-09-31      C04  cocoa   small       NaN   2.50    5.0
-8      1008  2026-09-04      C03    tea  medium      20.0   2.75    5.5
+4      1005  2026-09-31  Mia Kim  cocoa   small       NaN   2.50    5.0
+8      1009  2026-09-04  Raj Rao    tea  medium      20.0   2.75    5.5
 ```
 
 `round(2)` keeps float math like `3 * 1.10`, which gives `3.3000000000000003`, from counting as a mismatch. `NaN` equals nothing, so order 1005 shows up too. Order 1004 does not, since `-1 * 3.50` is its total, so this check cannot replace the [range check](#11).
@@ -973,14 +919,14 @@ print(df[["order_id", "quantity", "price", "total"]].head())
 3      1004      -1.0   3.50  -3.50
 <strong>4      1005       2.0   2.50   5.00</strong></code></pre>
 
-Given a Series, [`fillna`](#46) fills each missing value from the same row, so order 1005's quantity is `5.00 / 2.50`.
+Given a Series, [`fillna`](#47) fills each missing value from the same row, so order 1005's quantity is `5.00 / 2.50`.
 
 ---
 
 ## Problem: Fix the Quantities
 
 ```python
-# Read orders.csv from the web. Order 1008's total is right, and
+# Read orders.csv from the web. Order 1009's total is right, and
 # its quantity is a typo. For every order whose total is not
 # quantity times price, set the quantity to total divided by
 # price. Print each order's id, quantity, price, and total.
@@ -996,7 +942,7 @@ Given a Series, [`fillna`](#46) fills each missing value from the same row, so o
 5      1006       1.0   4.25   4.25
 6      1006       1.0   4.25   4.25
 7      1007       2.0   3.25   6.50
-8      1008       2.0   2.75   5.50
+8      1009       2.0   2.75   5.50
 ```
 
 ---
@@ -1013,7 +959,7 @@ df.loc[wrong, "quantity"] = df["total"] / df["price"]
 print(df[["order_id", "quantity", "price", "total"]])
 ```
 
-[`loc`](#11) changes only the rows marked in `wrong`: order 1005, whose `NaN` equals nothing, and order 1008, which sold 2 teas and which [Drinks Sold](#14) skipped as 20. Order 1004 keeps its `-1`.
+[`loc`](#11) changes only the rows marked in `wrong`: order 1005, whose `NaN` equals nothing, and order 1009, which sold 2 teas and which [Drinks Sold](#14) skipped as 20. Order 1004 keeps its `-1`.
 
 ---
 
@@ -1021,74 +967,46 @@ print(df[["order_id", "quantity", "price", "total"]])
 
 ---
 
-## Orders with No Customer
+## Missing Order Numbers
 
 ```python
 df = pd.read_csv(orders_url)
-customers = pd.read_csv(customers_url)
-
-print(df[~df["customer"].isin(customers["customer"])])
-print(customers[~customers["customer"].isin(df["customer"])])
+ids = set(df["order_id"])
+every = set(range(min(ids), max(ids) + 1))
+print(every - ids)
 ```
 
 ```
-   order_id        date customer    item size quantity price  total
-7      1007  2062-09-04      C05  COFFEE  NaN        2  3.25    6.5
-  customer            name              email
-4      C06  Linus Torvalds  linus@example.com
+{1008}
 ```
 
-[`isin`](15-pandas.html#53) takes a Series as well as a list. Order 1007's customer has no row in `customers.csv`, and customer C06 has no orders.
+The register numbers orders one after another, so a number with no row is a lost order. [`-`](13-records-and-sets.html#16) keeps the values in the first set that are not in the second.
 
 ---
 
-## Missing Keys with Sets
+## Problem: Drinks Bo Chen Never Ordered
 
 ```python
-df = pd.read_csv(orders_url)
-customers = pd.read_csv(customers_url)
-
-print(set(df["customer"]) - set(customers["customer"]))
-print(set(customers["customer"]) - set(df["customer"]))
+# Read orders.csv from the web and print, sorted, the drinks
+# that Bo Chen never ordered.
 ```
 
 ```
-{'C05'}
-{'C06'}
-```
-
-`set` makes a set from a column, and [`-`](13-records-and-sets.html#16) keeps the values in the first set that are not in the second. The sets name the missing keys, and `isin` finds their rows.
-
----
-
-## Problem: Latte Lovers
-
-```python
-# Read orders.csv and customers.csv from the web and print the
-# email of every customer who ordered a latte.
-```
-
-```
-1    grace@example.com
-2     alan.example.com
-Name: email, dtype: str
+['cocoa', 'coffee']
 ```
 
 ---
 
-## Solution: Latte Lovers
+## Solution: Drinks Bo Chen Never Ordered
 
 ```python
 df = pd.read_csv(orders_url)
-customers = pd.read_csv(customers_url)
-
-df["item"] = df["item"].str.strip().str.lower()
-lattes = df[df["item"] == "latte"]
-fans = customers[customers["customer"].isin(lattes["customer"])]
-print(fans["email"])
+df["item"] = df["item"].str.lower().str.strip()
+bo = df[df["customer"] == "Bo Chen"]
+print(sorted(set(df["item"]) - set(bo["item"])))
 ```
 
-Without `strip`, order 1003's `" latte "` would not match, and Alan would be left out. His email still has no `@`, as [`.str.contains`](#38) found.
+Without `lower`, Bo's `Tea` would not match `tea`, and `tea` would land in the list.
 
 ---
 
@@ -1168,7 +1086,7 @@ plt.show()
 </div>
 </div>
 
-[`pivot_table`](15-pandas.html#72) turns the long table wide again, now with a row for each month, so `plot` draws a line for each drink. The [category](#44) keeps the months in order; as strings, November would come first.
+[`pivot_table`](15-pandas.html#72) turns the long table wide again, now with a row for each month, so `plot` draws a line for each drink. The [category](#45) keeps the months in order; as strings, November would come first.
 
 ---
 
