@@ -21,19 +21,7 @@ Colan Biemer
 
 ---
 
-## Free
-
-Facebook and Instagram cost nothing to use. In 2025, Meta, the company that owns them, made $201 billion. $196 billion of it, 97.6%, came from ads [[1]](#36).
-
-What are advertisers paying for?
-
----
-
-# One Request
-
----
-
-## More Than an Address
+## A Request
 
 <p class="caption">Clicking a Google result for Wikipedia's Cat page</p>
 
