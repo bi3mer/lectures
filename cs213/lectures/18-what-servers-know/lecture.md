@@ -48,7 +48,8 @@ Cookie: session=8f3a9c2e
 
 </div>
 
-The first line is the [request](../17-history-of-servers/lecture.html#25): get the page at `/wiki/Cat`. Each line after it is a **header**: a label the browser adds on its own.
+- The first line is the [request](../17-history-of-servers/lecture.html#25): get the page at `/wiki/Cat`.
+- Each line after is a **header**: a label the browser adds on its own.
 
 ---
 
@@ -74,7 +75,7 @@ Every request also comes from an [IP address](../17-history-of-servers/lecture.h
 
 ## `Referer`
 
-*Referer* is misspelled. The word is *referrer*.
+_Referer_ is misspelled. The word is _referrer_.
 
 The misspelling was in Phillip Hallam-Baker's proposal to add the header to HTTP. By the time HTTP's rules were published in 1996, it was too late to fix [[2]](#37). Every browser still sends it spelled wrong.
 
@@ -90,6 +91,8 @@ JavaScript spells it right: `document.referrer`.
 
 Each row is one request. Loading one page often sends dozens.
 
+What does the server do with them?
+
 ---
 
 ## A Line in the Log
@@ -99,14 +102,14 @@ A server writes down each request as one line in a **log**. A typical line holds
 <div class="small-table">
 <center>
 
-| Piece                                  | Means                                     |
-| -------------------------------------- | ----------------------------------------- |
-| `203.0.113.7`                          | your IP address                           |
-| `[28/Nov/2026:15:15:02 -0500]`         | when                                      |
-| `"GET /search?q=running+shoes ..."`    | what you asked for                        |
-| `200`                                  | the status code                           |
-| `"https://shoes.example/"`             | the `Referer`                             |
-| `"Mozilla/5.0 (Windows NT 10.0; ..."`  | the `User-Agent`                          |
+| Piece                                 | Means              |
+| ------------------------------------- | ------------------ |
+| `203.0.113.7`                         | your IP address    |
+| `[28/Nov/2026:15:15:02 -0500]`        | when               |
+| `"GET /search?q=running+shoes ..."`   | what you asked for |
+| `200`                                 | the status code    |
+| `"https://shoes.example/"`            | the `Referer`      |
+| `"Mozilla/5.0 (Windows NT 10.0; ..."` | the `User-Agent`   |
 
 </center>
 </div>
@@ -121,13 +124,15 @@ On August 4, 2006, AOL's research team put a file online for researchers: 20 mil
 
 Names were swapped for numbers. AOL took the file down by August 7, but by then it had been copied all over the internet [[3]](#37).
 
+Were numbers enough to hide who searched?
+
 ---
 
 ## User No. 4417749
 
 User No. 4417749's searches ran from "numb fingers" to "dog that urinates on everything" [[4]](#37).
 
-Reporters at *The New York Times* matched clues in the searches to phone book listings [[3]](#37). Five days after the release, with her permission, they printed her name: Thelma Arnold, a 62-year-old widow in Lilburn, Georgia.
+Reporters at _The New York Times_ matched clues in the searches to phone book listings [[3]](#37). Five days after the release, with her permission, they printed her name: Thelma Arnold, a 62-year-old widow in Lilburn, Georgia.
 
 When a reporter read her part of the list, she said: "Those are my searches" [[4]](#37).
 
@@ -136,7 +141,7 @@ When a reporter read her part of the list, she said: "Those are my searches" [[4
 ## Fallout
 
 - AOL apologized and called the release a mistake [[3]](#37).
-- On August 21, its chief technology officer, Maureen Govern, resigned. The researcher who released the file and his boss were fired [[3]](#37).
+- On August 21, its chief technology officer, Maureen Govern, resigned. Reports said the researcher who released the file and his boss were fired [[3]](#37).
 - In September, AOL users sued [[3]](#37).
 
 ---
@@ -147,7 +152,7 @@ When a reporter read her part of the list, she said: "Those are my searches" [[4
 
 ## HTTP Forgets
 
-Each request stands on its own. To the server, your second request looks just like a stranger's first.
+Each request stands on its own. The log keeps them all, but nothing in a request says it came from the same person as the last one.
 
 So how does a store know what's in your cart when you go to the next page?
 
@@ -159,7 +164,7 @@ In 1994, Lou Montulli, a programmer at Netscape, was building an online store fo
 
 His answer was the **cookie**. Netscape's browser supported it in October 1994 [[5]](#37).
 
-Cookies were on by default, and nobody was told. The public learned about them from a *Financial Times* article in February 1996 [[5]](#37).
+Cookies were on by default, and nobody was told. The public learned about them from a _Financial Times_ article in February 1996 [[5]](#37).
 
 ---
 
@@ -177,7 +182,7 @@ Set-Cookie: cart=8f3a9c
 Cookie: cart=8f3a9c
 ```
 
-The browser saves the cookie and sends it back with every request to that site [[5]](#37). A cookie can hold the cart itself, as MCI wanted. Today it usually holds only a label, like `8f3a9c`, and the cart sits in the site's [database](../17-history-of-servers/lecture.html#28), filed under it. Cookies are also how a site keeps you logged in and remembers your settings.
+The browser saves the cookie and sends it back with every request to that site, like the `Cookie` line in the [Cat request](#4) [[5]](#37). MCI wanted the cart itself in the cookie. Today it usually holds only a label, like `8f3a9c`, and the cart sits in the site's [database](../17-history-of-servers/lecture.html#28), filed under it. Cookies are also how a site keeps you logged in and remembers your settings.
 
 ---
 
@@ -198,9 +203,9 @@ JavaScript can set cookies too. On a site that already has cookies, `document.co
 
 ## Other Servers on the Page
 
-A page can load images, scripts, and fonts from other companies' servers. Your pages already did: they loaded [Bootstrap from a CDN](../07-css-bootstrap/lecture.html).
+A cookie goes back only to the server that set it. But a page can load images, scripts, and fonts from other companies' servers, as your pages did with [Bootstrap from a CDN](../07-css-bootstrap/lecture.html#21).
 
-Each one is its own request, with its own headers. The `Referer` tells that other server which site you're on.
+Each one is its own request, with its own headers and cookies. The `Referer` tells that other server which site you're on.
 
 ---
 
@@ -222,7 +227,7 @@ A cookie from the site you're on is **first-party**. A cookie from another serve
 
 ## 2000: Names for the Cookies
 
-DoubleClick showed ads on many sites, each one sent from DoubleClick's servers [[6]](#38). Its cookies showed where a browser had been, but not whose browser it was.
+DoubleClick was a real `ads.example`: it showed ads on many sites, each one sent from its own servers [[6]](#38). Its cookies showed where a browser had been, but not whose browser it was.
 
 In 1999, it bought Abacus Direct, which had catalog shoppers' names, addresses, and purchases. In early 2000, news of its plan to match the two came out, and in February the FTC opened an investigation [[6, 7]](#38).
 
@@ -238,7 +243,7 @@ In April 2007, Google agreed to buy DoubleClick for $3.1 billion in cash. US reg
 
 ## 2010: The Like Button
 
-On April 21, 2010, Facebook let any site add a **Like** button [[8]](#38). The button loads from Facebook's servers.
+On April 21, 2010, Facebook let any site add a **Like** button [[8]](#38). The button loads from Facebook's servers, like the ad in the [third-party cookie diagram](#19).
 
 In 2015, a report for Belgium's privacy regulator found that each page with one sent Facebook your Facebook cookie and the page's address, whether you clicked it or not. The buttons tracked people without Facebook accounts too [[9]](#38). Facebook said the report had factual inaccuracies [[10]](#38).
 
@@ -246,7 +251,7 @@ In 2015, a report for Belgium's privacy regulator found that each page with one 
 
 ## An Auction for You
 
-When a page with ads loads, its ad space can be sold on the spot. Ad companies are sent details like where you are, your device, and the page, and they bid. The winner's ad shows up. This is **real-time bidding** [[11]](#38).
+When a page with ads loads, its ad space can be sold on the spot. Ad companies are sent details like where you are, your device, and the page, and they bid. The winner's ad shows up. This is **real-time bidding**, and an ad shown to you in particular is [what advertisers pay for](#2) [[11]](#38).
 
 In 2022, the Irish Council for Civil Liberties estimated that details about the average person in the US were sent out this way 747 times a day [[11]](#38).
 
@@ -285,23 +290,23 @@ Two months later, Apple's Safari started blocking all third-party cookies by def
 
 Since April 2021, an iPhone app has to ask before tracking you across other companies' apps and websites. The choices are **Ask App Not to Track** and **Allow** [[16]](#39).
 
-In February 2022, Meta estimated this would cost it about $10 billion in revenue that year [[17]](#39).
+In February 2022, Meta, which makes [almost all its money from ads](#2), estimated this would cost its business about $10 billion that year [[17]](#39).
 
 ---
 
 ## 2023: €1.2 Billion
 
-Meta sent European users' data to its servers in the US, where US surveillance law could reach it.
+Meta sent European users' data to its servers in the US, where US government surveillance programs could reach it [[18]](#40).
 
-On May 22, 2023, Ireland's regulator fined Meta €1.2 billion, a record, and ordered it to stop sending EU users' data to the US [[18]](#40).
+On May 22, 2023, Ireland's regulator fined Meta €1.2 billion, a record, and ordered it to stop sending EU users' data to the US [[19]](#40).
 
 ---
 
 ## 2024: Chrome Keeps Them
 
-In July 2024, Google dropped its plan. Instead of blocking third-party cookies, Chrome would ask people whether to keep them [[19]](#40).
+In July 2024, Google dropped its plan. Instead of blocking third-party cookies, Chrome would ask people whether to keep them [[20]](#40).
 
-In April 2025, Google dropped the prompt too [[20]](#40).
+In April 2025, Google dropped the prompt too [[21]](#40).
 
 Chrome is made by Google, which bought [DoubleClick](#22) in 2008.
 
@@ -315,15 +320,15 @@ Chrome is made by Google, which bought [DoubleClick](#22) in 2008.
 
 This course's site counts its visitors with a service called Umami. Open DevTools, click **Network**, and reload this page: requests go to `cloud.umami.is`.
 
-Umami uses no cookies. To tell visitors apart, it turns your IP address and `User-Agent` into an ID, and starts over with new IDs every month [[21]](#40).
+Umami uses no cookies. To tell visitors apart, it turns your IP address and `User-Agent`, both [sent with every request](#5), into an ID, and starts over with new IDs every month [[22]](#40).
 
 ---
 
 ## Fingerprints
 
-Block every cookie, and the browser still tells each page its version, screen size, time zone, language, and more. Together, those can be one of a kind, like a fingerprint.
+Umami uses two details. Block every cookie, and a page can still read many more: your browser's version, screen size, time zone, language, and others. Together, those can be one of a kind, like a fingerprint.
 
-In 2010, the Electronic Frontier Foundation collected these details from 470,161 browsers. 83.6% were one of a kind [[22]](#40).
+In 2010, the Electronic Frontier Foundation collected these details from 470,161 browsers. 83.6% were one of a kind [[23]](#40).
 
 ---
 
@@ -352,13 +357,13 @@ None of these ask permission. [This page](examples/your-browser.html) shows what
 
 [1] "Meta reports fourth quarter and full year 2025 results," Meta Platforms, Menlo Park, CA, USA, Jan. 2026. [Online]. Available: [https://investor.atmeta.com/investor-news/press-release-details/2026/Meta-Reports-Fourth-Quarter-and-Full-Year-2025-Results/default.aspx](https://investor.atmeta.com/investor-news/press-release-details/2026/Meta-Reports-Fourth-Quarter-and-Full-Year-2025-Results/default.aspx)
 
-[2] "HTTP referer," *Wikipedia*. [Online]. Available: [https://en.wikipedia.org/wiki/HTTP_referer](https://en.wikipedia.org/wiki/HTTP_referer) (accessed Nov. 28, 2026).
+[2] "HTTP referer," _Wikipedia_. [Online]. Available: [https://en.wikipedia.org/wiki/HTTP_referer](https://en.wikipedia.org/wiki/HTTP_referer) (accessed Nov. 28, 2026).
 
-[3] "AOL search log release," *Wikipedia*. [Online]. Available: [https://en.wikipedia.org/wiki/AOL_search_log_release](https://en.wikipedia.org/wiki/AOL_search_log_release) (accessed Nov. 28, 2026).
+[3] "AOL search log release," _Wikipedia_. [Online]. Available: [https://en.wikipedia.org/wiki/AOL_search_log_release](https://en.wikipedia.org/wiki/AOL_search_log_release) (accessed Nov. 28, 2026).
 
-[4] M. Barbaro and T. Zeller Jr., "A face is exposed for AOL searcher no. 4417749," *The New York Times*, Aug. 9, 2006. [Online]. Available: [https://www.nytimes.com/2006/08/09/technology/09aol.html](https://www.nytimes.com/2006/08/09/technology/09aol.html)
+[4] M. Barbaro and T. Zeller Jr., "A face is exposed for AOL searcher no. 4417749," _The New York Times_, Aug. 9, 2006. [Online]. Available: [https://www.nytimes.com/2006/08/09/technology/09aol.html](https://www.nytimes.com/2006/08/09/technology/09aol.html)
 
-[5] "HTTP cookie," *Wikipedia*. [Online]. Available: [https://en.wikipedia.org/wiki/HTTP_cookie](https://en.wikipedia.org/wiki/HTTP_cookie) (accessed Nov. 28, 2026).
+[5] "HTTP cookie," _Wikipedia_. [Online]. Available: [https://en.wikipedia.org/wiki/HTTP_cookie](https://en.wikipedia.org/wiki/HTTP_cookie) (accessed Nov. 28, 2026).
 
 </div>
 
@@ -368,15 +373,15 @@ None of these ask permission. [This page](examples/your-browser.html) shows what
 
 <div class="references">
 
-[6] "DoubleClick," *Wikipedia*. [Online]. Available: [https://en.wikipedia.org/wiki/DoubleClick](https://en.wikipedia.org/wiki/DoubleClick) (accessed Nov. 28, 2026).
+[6] "DoubleClick," _Wikipedia_. [Online]. Available: [https://en.wikipedia.org/wiki/DoubleClick](https://en.wikipedia.org/wiki/DoubleClick) (accessed Nov. 28, 2026).
 
 [7] "Double trouble: DoubleClick and online profiling," Electronic Privacy Information Center, Mar. 2000. [Online]. Available: [https://archive.epic.org/privacy/doubletrouble/](https://archive.epic.org/privacy/doubletrouble/)
 
-[8] "After f8: Resources for building the personalized web," Facebook for Developers, Apr. 28, 2010. [Online]. Available: [https://developers.facebook.com/blog/post/2010/04/28/after-f8---resources-for-building-the-personalized-web/](https://developers.facebook.com/blog/post/2010/04/28/after-f8---resources-for-building-the-personalized-web/)
+[8] "Facebook like button," _Wikipedia_. [Online]. Available: [https://en.wikipedia.org/wiki/Facebook_like_button](https://en.wikipedia.org/wiki/Facebook_like_button) (accessed Dec. 1, 2026).
 
-[9] G. Acar *et al.*, "Facebook tracking through social plug-ins," technical report for the Belgian Privacy Commission, v1.1, Jun. 24, 2015. [Online]. Available: [https://web.archive.org/web/20250719121824/https://securehomes.esat.kuleuven.be/~gacar/fb_tracking/fb_plugins.pdf](https://web.archive.org/web/20250719121824/https://securehomes.esat.kuleuven.be/~gacar/fb_tracking/fb_plugins.pdf)
+[9] G. Acar _et al._, "Facebook tracking through social plug-ins," technical report for the Belgian Privacy Commission, v1.1, Jun. 24, 2015. [Online]. Available: [https://web.archive.org/web/20250719121824/https://securehomes.esat.kuleuven.be/~gacar/fb_tracking/fb_plugins.pdf](https://web.archive.org/web/20250719121824/https://securehomes.esat.kuleuven.be/~gacar/fb_tracking/fb_plugins.pdf)
 
-[10] "Facebook tracks all site visitors, violating EU law, report says," *Computerworld*, 2015. [Online]. Available: [https://www.computerworld.com/article/1641928/facebook-tracks-all-site-visitors-violating-eu-law-report-says.html](https://www.computerworld.com/article/1641928/facebook-tracks-all-site-visitors-violating-eu-law-report-says.html)
+[10] "Facebook tracks all site visitors, violating EU law, report says," _Computerworld_, Mar. 31, 2015. [Online]. Available: [https://www.computerworld.com/article/1641928/facebook-tracks-all-site-visitors-violating-eu-law-report-says.html](https://www.computerworld.com/article/1641928/facebook-tracks-all-site-visitors-violating-eu-law-report-says.html)
 
 [11] "ICCL report on the scale of real-time bidding data broadcasts in the U.S. and Europe," Irish Council for Civil Liberties, May 16, 2022. [Online]. Available: [https://www.iccl.ie/news/iccl-report-on-the-scale-of-real-time-bidding-data-broadcasts-in-the-u-s-and-europe/](https://www.iccl.ie/news/iccl-report-on-the-scale-of-real-time-bidding-data-broadcasts-in-the-u-s-and-europe/)
 
@@ -388,17 +393,17 @@ None of these ask permission. [This page](examples/your-browser.html) shows what
 
 <div class="references">
 
-[12] Directive 2009/136/EC of the European Parliament and of the Council, *Off. J. Eur. Union*, L 337, Nov. 25, 2009. [Online]. Available: [https://eur-lex.europa.eu/eli/dir/2009/136/oj](https://eur-lex.europa.eu/eli/dir/2009/136/oj)
+[12] Directive 2009/136/EC of the European Parliament and of the Council, _Off. J. Eur. Union_, L 337, Nov. 25, 2009. [Online]. Available: [https://eur-lex.europa.eu/eli/dir/2009/136/oj](https://eur-lex.europa.eu/eli/dir/2009/136/oj)
 
-[13] Regulation (EU) 2016/679 (General Data Protection Regulation), *Off. J. Eur. Union*, L 119, Apr. 27, 2016. [Online]. Available: [https://eur-lex.europa.eu/eli/reg/2016/679/oj](https://eur-lex.europa.eu/eli/reg/2016/679/oj)
+[13] Regulation (EU) 2016/679 (General Data Protection Regulation), _Off. J. Eur. Union_, L 119, Apr. 27, 2016. [Online]. Available: [https://eur-lex.europa.eu/eli/reg/2016/679/oj](https://eur-lex.europa.eu/eli/reg/2016/679/oj)
 
-[14] J. Schuh, "Building a more private web: A path towards making third party cookies obsolete," *Chromium Blog*, Jan. 14, 2020. [Online]. Available: [https://blog.chromium.org/2020/01/building-more-private-web-path-towards.html](https://blog.chromium.org/2020/01/building-more-private-web-path-towards.html)
+[14] J. Schuh, "Building a more private web: A path towards making third party cookies obsolete," _Chromium Blog_, Jan. 14, 2020. [Online]. Available: [https://blog.chromium.org/2020/01/building-more-private-web-path-towards.html](https://blog.chromium.org/2020/01/building-more-private-web-path-towards.html)
 
-[15] "Safari in new versions of iOS and macOS includes full third-party cookie blocking," *MacRumors*, Mar. 24, 2020. [Online]. Available: [https://www.macrumors.com/2020/03/24/safari-full-third-party-cookie-blocking](https://www.macrumors.com/2020/03/24/safari-full-third-party-cookie-blocking)
+[15] "Safari in new versions of iOS and macOS includes full third-party cookie blocking," _MacRumors_, Mar. 24, 2020. [Online]. Available: [https://www.macrumors.com/2020/03/24/safari-full-third-party-cookie-blocking](https://www.macrumors.com/2020/03/24/safari-full-third-party-cookie-blocking)
 
-[16] B. Mayo, "What does 'Ask App Not to Track' mean?" *9to5Mac*, Apr. 27, 2021. [Online]. Available: [https://9to5mac.com/2021/04/27/what-does-ask-app-not-to-track-mean/](https://9to5mac.com/2021/04/27/what-does-ask-app-not-to-track-mean/)
+[16] B. Mayo, "What does 'Ask App Not to Track' mean?" _9to5Mac_, Apr. 27, 2021. [Online]. Available: [https://9to5mac.com/2021/04/27/what-does-ask-app-not-to-track-mean/](https://9to5mac.com/2021/04/27/what-does-ask-app-not-to-track-mean/)
 
-[17] "Apple's privacy measures to cost Facebook $10 billion in 2022," *MacRumors*, Feb. 3, 2022. [Online]. Available: [https://www.macrumors.com/2022/02/03/facebook-10-billion-in-2022-apple-measures/](https://www.macrumors.com/2022/02/03/facebook-10-billion-in-2022-apple-measures/)
+[17] "Apple's privacy measures to cost Facebook $10 billion in 2022," _MacRumors_, Feb. 3, 2022. [Online]. Available: [https://www.macrumors.com/2022/02/03/facebook-10-billion-in-2022-apple-measures/](https://www.macrumors.com/2022/02/03/facebook-10-billion-in-2022-apple-measures/)
 
 </div>
 
@@ -408,14 +413,16 @@ None of these ask permission. [This page](examples/your-browser.html) shows what
 
 <div class="references">
 
-[18] "Meta fined record €1.2bn by Irish regulator for violating European privacy rules," *The Irish Times*, May 22, 2023. [Online]. Available: [https://www.irishtimes.com/technology/big-tech/2023/05/22/facebook-owner-meta-fined-record-12bn-by-irish-regulator-for-violating-european-privacy-rules](https://www.irishtimes.com/technology/big-tech/2023/05/22/facebook-owner-meta-fined-record-12bn-by-irish-regulator-for-violating-european-privacy-rules)
+[18] C. Trueman, "Meta fined $1.3B for violating EU GDPR data transfer rules on privacy," _CSO Online_, May 22, 2023. [Online]. Available: [https://www.csoonline.com/article/575361/meta-fined-13b-for-violating-eu-gdpr-data-transfer-rules-on-privacy.html](https://www.csoonline.com/article/575361/meta-fined-13b-for-violating-eu-gdpr-data-transfer-rules-on-privacy.html)
 
-[19] "Google abandons plans to drop third-party cookies in Chrome," *Computerworld*, Jul. 2024. [Online]. Available: [https://www.computerworld.com/article/3476620/google-abandons-plans-to-drop-third-party-cookies-in-chrome.html](https://www.computerworld.com/article/3476620/google-abandons-plans-to-drop-third-party-cookies-in-chrome.html)
+[19] "Meta fined record €1.2bn by Irish regulator for violating European privacy rules," _The Irish Times_, May 22, 2023. [Online]. Available: [https://www.irishtimes.com/technology/big-tech/2023/05/22/facebook-owner-meta-fined-record-12bn-by-irish-regulator-for-violating-european-privacy-rules](https://www.irishtimes.com/technology/big-tech/2023/05/22/facebook-owner-meta-fined-record-12bn-by-irish-regulator-for-violating-european-privacy-rules)
 
-[20] "RIP, Google Privacy Sandbox," *The Register*, Apr. 22, 2025. [Online]. Available: [https://www.theregister.com/2025/04/22/google_privacy_sandbox/](https://www.theregister.com/2025/04/22/google_privacy_sandbox/)
+[20] "Google abandons plans to drop third-party cookies in Chrome," _Computerworld_, Jul. 23, 2024. [Online]. Available: [https://www.computerworld.com/article/3476620/google-abandons-plans-to-drop-third-party-cookies-in-chrome.html](https://www.computerworld.com/article/3476620/google-abandons-plans-to-drop-third-party-cookies-in-chrome.html)
 
-[21] "Metric definitions," Umami documentation. [Online]. Available: [https://docs.umami.is/docs/metric-definitions](https://docs.umami.is/docs/metric-definitions) (accessed Nov. 28, 2026).
+[21] "RIP, Google Privacy Sandbox," _The Register_, Apr. 22, 2025. [Online]. Available: [https://www.theregister.com/2025/04/22/google_privacy_sandbox/](https://www.theregister.com/2025/04/22/google_privacy_sandbox/)
 
-[22] P. Eckersley, "How unique is your web browser?" in *Privacy Enhancing Technologies (PETS 2010)*, Berlin, Germany: Springer, 2010, pp. 1–18, doi: [10.1007/978-3-642-14527-8_1](https://doi.org/10.1007/978-3-642-14527-8_1).
+[22] "Metric definitions," Umami documentation. [Online]. Available: [https://docs.umami.is/docs/metric-definitions](https://docs.umami.is/docs/metric-definitions) (accessed Nov. 28, 2026).
+
+[23] P. Eckersley, "How unique is your web browser?" in _Privacy Enhancing Technologies (PETS 2010)_, Berlin, Germany: Springer, 2010, pp. 1–18, doi: [10.1007/978-3-642-14527-8_1](https://doi.org/10.1007/978-3-642-14527-8_1).
 
 </div>
