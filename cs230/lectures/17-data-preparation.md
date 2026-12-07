@@ -46,8 +46,8 @@ print(df)
 - [Strings](#29): `Tea`, `" latte "`, and `COFFEE` add stray capitals and spaces to drink names, and one price is `$4.75`
 - [Categories](#41): the sizes include `Large`, `med`, and a blank
 - [Key Fields](#49): order 1006 appears three times
-- [Consistency](#57): 20 teas at 2.75 each do not cost 5.50
-- [Missing Rows](#62): order 1008 has no row
+- [Consistency](#55): 20 teas at 2.75 each do not cost 5.50
+- [Missing Rows](#58): order 1008 has no row
 
 **Data preparation** is finding and fixing problems like these before we use a table
 
@@ -835,7 +835,7 @@ print(df[df["order_id"].duplicated(keep=False)])
 7      1006  2026-09-03  Bo Chen  latte  med        1  4.26   4.26
 ```
 
-`duplicated` marks each row whose value appeared in an earlier row. `keep=False` marks every copy, so both 1006 rows show.
+`duplicated` gives a Series of `True` and `False`, with `True` for each row whose value appeared in an earlier row. `keep=False` makes every copy `True`, so both 1006 rows show.
 
 ---
 
@@ -848,7 +848,7 @@ print(len(df))                    # 8
 print(df["order_id"].is_unique)   # True
 ```
 
-With [`subset`](#12), `drop_duplicates` compares only `order_id` and keeps the first row with each id, so the 4.26 row goes. Check which row is right before dropping, since `drop_duplicates` keeps the first one without looking.
+With [`subset`](#12), `drop_duplicates` compares only `order_id` and keeps the first row with each id. Order 1006 keeps its 4.25 row and loses the 4.26 one.
 
 ---
 
@@ -875,33 +875,6 @@ With a key field as the index, `loc` gives back one row as a Series, where [repe
 
 ---
 
-## Problem: What Is the Output?
-
-```python
-df = pd.DataFrame({
-    "order_id": [2001, 2002, 2002, 2003, 2003],
-    "item": ["tea", "coffee", "coffee", "latte", "cocoa"],
-})
-
-print(df.duplicated().sum())
-print(df["order_id"].duplicated().sum())
-print(df.drop_duplicates()["order_id"].is_unique)
-```
-
----
-
-## Solution: What Is the Output?
-
-```
-1
-2
-False
-```
-
-Only the two 2002 rows match in every column. The 2003 rows are two different orders with one id, so `drop_duplicates` keeps both.
-
----
-
 ## Consistency
 
 ---
@@ -923,7 +896,7 @@ print(df[df["total"] != expected])
 9      1009  2026-09-04  Raj Rao    tea  medium      20.0   2.75    5.5
 ```
 
-`round(2)` keeps float math like `3 * 1.10`, which gives `3.3000000000000003`, from counting as a mismatch. `NaN` equals nothing, so order 1005 shows up too. Order 1004 does not, since `-1 * 3.50` is its total, so this check cannot replace the [range check](#11).
+`round(2)` keeps float math like `3 * 1.10`, which gives `3.3000000000000003`, from counting as a mismatch. `NaN` equals nothing, so order 1005 shows up too. Order 1004 does not, since `-1 * 3.50` is its total.
 
 ---
 
@@ -945,47 +918,6 @@ print(df[["order_id", "quantity", "price", "total"]].head())
 <strong>4      1005       2.0   2.50   5.00</strong></code></pre>
 
 Given a Series, [`fillna`](#47) fills each missing value from the same row, so order 1005's quantity is `5.00 / 2.50`.
-
----
-
-## Problem: Fix the Quantities
-
-```python
-# Read orders.csv from the web. Order 1009's total is right, and
-# its quantity is a typo. For every order whose total is not
-# quantity times price, set the quantity to total divided by
-# price. Print each order's id, quantity, price, and total.
-```
-
-```
-   order_id  quantity  price  total
-0      1001       2.0   3.00   6.00
-1      1002       1.0   2.75   2.75
-2      1003       1.0   4.75   4.75
-3      1004      -1.0   3.50  -3.50
-4      1005       2.0   2.50   5.00
-5      1006       1.0   4.25   4.25
-6      1006       1.0   4.25   4.25
-7      1006       1.0   4.26   4.26
-8      1007       2.0   3.25   6.50
-9      1009       2.0   2.75   5.50
-```
-
----
-
-## Solution: Fix the Quantities
-
-```python
-df = pd.read_csv(orders_url)
-df["quantity"] = pd.to_numeric(df["quantity"], errors="coerce")
-df["price"] = pd.to_numeric(df["price"].str.replace("$", ""))
-
-wrong = (df["quantity"] * df["price"]).round(2) != df["total"]
-df.loc[wrong, "quantity"] = df["total"] / df["price"]
-print(df[["order_id", "quantity", "price", "total"]])
-```
-
-[`loc`](#11) changes only the rows marked in `wrong`: order 1005, whose `NaN` equals nothing, and order 1009, which sold 2 teas and which [Drinks Sold](#14) skipped as 20. Order 1004 keeps its `-1`.
 
 ---
 
@@ -1036,119 +968,4 @@ Without `lower`, Bo's `Tea` would not match `tea`, and `tea` would land in the l
 
 ---
 
-## Rearranging a Table
-
----
-
-## Wide and Long Tables
-
-```python
-monthly_url = "https://raw.githubusercontent.com/bi3mer/lectures/main/cs230/data/preparation/monthly.csv"
-df = pd.read_csv(monthly_url)
-print(df)
-```
-
-```
-     item  Sep  Oct  Nov
-0  coffee  410  385  442
-1     tea  120  135  160
-2   cocoa   40   95  180
-```
-
-The values in [`monthly.csv`](https://raw.githubusercontent.com/bi3mer/lectures/main/cs230/data/preparation/monthly.csv) are clean, but the table is **wide**: each row holds several values of one kind, drinks sold, in a column for each month. [`pivot_table` with `columns`](15-pandas.html#72) makes a wide table. A **long** table holds one value in each row, with the month in a column of its own. Later slides leave out `monthly_url`.
-
----
-
-## Wide to Long: `melt`
-
-```python
-df = pd.read_csv(monthly_url)
-long = df.melt(id_vars="item", var_name="month", value_name="sold")
-print(long)
-```
-
-```
-     item month  sold
-0  coffee   Sep   410
-1     tea   Sep   120
-2   cocoa   Sep    40
-3  coffee   Oct   385
-4     tea   Oct   135
-5   cocoa   Oct    95
-6  coffee   Nov   442
-7     tea   Nov   160
-8   cocoa   Nov   180
-```
-
-`melt` keeps the `id_vars` columns and turns each other column into rows, with the column's name in `month` and its values in `sold`.
-
----
-
-## Long to Wide: `pivot_table`
-
-<div class="cols">
-<div>
-
-```python
-df = pd.read_csv(monthly_url)
-long = df.melt(id_vars="item", var_name="month",
-               value_name="sold")
-months = pd.CategoricalDtype(
-    ["Sep", "Oct", "Nov"], ordered=True)
-long["month"] = long["month"].astype(months)
-
-wide = long.pivot_table(
-    index="month", columns="item",
-    values="sold", aggfunc="sum")
-wide.plot()
-plt.show()
-```
-
-</div>
-<div>
-
-<img src="../images/viz-prep-months.png" width="440">
-
-</div>
-</div>
-
-[`pivot_table`](15-pandas.html#72) turns the long table wide again, now with a row for each month, so `plot` draws a line for each drink. The [category](#45) keeps the months in order; as strings, November would come first.
-
----
-
-## Problem: Best Months
-
-```python
-# Read monthly.csv from the web and print every drink and month
-# with more than 150 sold, most first.
-```
-
-```
-     item month  sold
-6  coffee   Nov   442
-0  coffee   Sep   410
-3  coffee   Oct   385
-8   cocoa   Nov   180
-7     tea   Nov   160
-```
-
----
-
-## Solution: Best Months
-
-```python
-df = pd.read_csv(monthly_url)
-long = df.melt(id_vars="item", var_name="month", value_name="sold")
-best = long[long["sold"] > 150]
-print(best.sort_values("sold", ascending=False))
-```
-
-In the wide table, this takes a condition for each month column, and a row could not say which month matched.
-
----
-
-## Next Up: Final Projects
-
-TBA
-
-<!--The pandas guides cover each topic in depth: [missing data](https://pandas.pydata.org/docs/user_guide/missing_data.html), [strings](https://pandas.pydata.org/docs/user_guide/text.html), [dates](https://pandas.pydata.org/docs/user_guide/timeseries.html), [categories](https://pandas.pydata.org/docs/user_guide/categorical.html), and [reshaping](https://pandas.pydata.org/docs/user_guide/reshaping.html).-->
+## The End
