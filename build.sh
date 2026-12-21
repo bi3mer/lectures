@@ -66,6 +66,8 @@ skip=(
   2026-fall-cs213/lectures/08-js-intro/todo.md
   2026-fall-cs213/lectures/14-js-dom/notes.md
   2026-fall-cs213/lectures/other-links-to-fix-later.md
+  2027-spring-cs602/time.md
+  2027-spring-ft370/time.md
   future-plans/plan.md
 )
 
@@ -183,8 +185,14 @@ build_one() {
   # Path back to the site root, e.g. "../../../" for 2026-fall-cs213/lectures/03-css-intro/foo.md.
   local depth root course coursename title
   depth=$(tr -cd '/' <<<"$md" | wc -c)
-  root=$(printf '../%.0s' $(seq 1 "$depth"))
+  root=./
+  if (( depth > 0 )); then
+    root=$(printf '../%.0s' $(seq 1 "$depth"))
+  fi
+  # Only a folder with its own index.html is a course. Other pages, like the ones in
+  # office-hours/, get no Back link, since there would be nothing to go back to.
   course=${md%%/*}
+  [[ -f "$course/index.html" ]] || course=
   # The course without its semester: 2026-fall-cs230 becomes cs230.
   coursename=${course##*-}
 

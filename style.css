@@ -253,6 +253,13 @@ h2:has(.format-toggle) {
   width: 100%;
 }
 
+/* A narrow table in the middle of the column, like the grade weights in a syllabus. */
+.doc .centered table {
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+}
+
 /* The data page (2026-fall-cs230/data/index.md). A large link at the top downloads every file as one
    zip. Below it, each file is a box that opens to show the file, with a download arrow beside
    its name. The file sits flush in the box, which is already dark. */
