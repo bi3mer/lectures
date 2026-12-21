@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Page Not Found</title>
+    <!-- GitHub Pages shows this page for any missing address on the site, however deep, so a
+         relative link to style.css would break. These styles are copied from it instead. -->
+    <style>
+      :root {
+        --gutter: 1rem;
+        --measure: 46rem;
+      }
+
+      @media (min-width: 48rem) {
+        :root {
+          --gutter: 2rem;
+        }
+      }
+
+      @media (min-width: 80rem) {
+        :root {
+          --measure: 52rem;
+        }
+      }
+
+      html {
+        scrollbar-gutter: stable;
+      }
+
+      body {
+        margin: 0;
+        padding-inline: var(--gutter);
+        background-color: #064f6e;
+        color: #f5ecc2;
+        font-family: system-ui, sans-serif;
+        line-height: 1.5;
+      }
+
+      a {
+        color: #f99d1b;
+      }
+
+      header,
+      main {
+        max-width: var(--measure);
+        margin: 0 auto;
+        padding: 16px 0;
+      }
+
+      header {
+        border-bottom: 4px solid #f99d1b;
+      }
+
+      h1 {
+        margin: 16px 0 0;
+        font-size: 2.5em;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Page Not Found</h1>
+    </header>
+
+    <main>
+      <p><a href="/lectures/">Back to home</a></p>
+    </main>
+  </body>
+</html>

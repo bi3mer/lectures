@@ -22,19 +22,19 @@ second, and revisit math last.
 | Node.js 22 | Runs Marp | `.github/workflows/pages.yml`, `setup-node` | Phase 7 |
 | pandoc 3.10.2 | Turns pages into HTML, highlights their code | `build.sh`, `templates/page.html`, CI download | Phase 2 |
 | rsync | Copies non-Markdown files into `_site/` | `build.sh` | Phase 1 |
-| zip | Makes `cs230/data.zip` | `build.sh` | Phase 1 |
+| zip | Makes `2026-fall-cs230/data.zip` | `build.sh` | Phase 1 |
 | Chrome, driven by Marp's puppeteer-core | Prints the 22 deck PDFs | `build.sh`, `--pdf` | Phase 5, decision D3 |
 | Marp's default theme | Base type sizes, code colors, page numbers | `themes/lecture.css:20`, `@import 'default'` | Phase 3 |
-| MathJax, inside Marp | Renders the one formula | `cs230/02-variables-and-statements.md:379` | Phase 8 |
+| MathJax, inside Marp | Renders the one formula | `2026-fall-cs230/02-variables-and-statements.md:379` | Phase 8 |
 | Umami from cloud.umami.is | Counts page views | `build.sh`, `analytics` | Decision D4 |
-| Bootstrap 5.3.8 and Bootswatch Minty from jsDelivr | Teaching examples | 36 HTML files under `cs213/`, `cs213/lectures/07-css-bootstrap/lecture.md` | Decision D5 |
-| YouTube thumbnail from img.youtube.com | One slide image | `cs213/lectures/08-js-intro/lecture.md:108` | Phase 6 |
+| Bootstrap 5.3.8 and Bootswatch Minty from jsDelivr | Teaching examples | 36 HTML files under `2026-fall-cs213/`, `2026-fall-cs213/lectures/07-css-bootstrap/lecture.md` | Decision D5 |
+| YouTube thumbnail from img.youtube.com | One slide image | `2026-fall-cs213/lectures/08-js-intro/lecture.md:108` | Phase 6 |
 | GitHub Actions `checkout`, `setup-node`, `upload-pages-artifact`, `deploy-pages` | CI and deploy | `.github/workflows/pages.yml` | Phase 7, decision D6 |
 
 Three things that look like dependencies stay as they are:
 
 - **Outbound links.** Links to starbucks.com in the examples and to GitHub folders on
-  `cs213/index.html` are ordinary links. The three "Slides are made with Marp" credits need new
+  `2026-fall-cs213/index.html` are ordinary links. The three "Slides are made with Marp" credits need new
   text in Phase 9.
 - **Absolute links to bi3mer.github.io.** These point at this site.
 - **Prettier.** You run it through `npx` to format files, but the build never calls it.
@@ -108,7 +108,7 @@ and list it as the exception.
 
 ### D5: Bootstrap Examples
 
-The slides in `cs213/lectures/07-css-bootstrap/lecture.md` teach students to paste the jsDelivr
+The slides in `2026-fall-cs213/lectures/07-css-bootstrap/lecture.md` teach students to paste the jsDelivr
 links, and the 36 example pages use those same links. Copying Bootstrap into the repository would
 make the examples disagree with the slides.
 
@@ -248,7 +248,7 @@ Implement copying, the skip list, analytics, zips, parallel builds, named-file b
 `build.sh` wrapper. Markdown files are not built yet.
 
 Done when `diff -r _site _site-reference` differs only in Markdown-built files, and `unzip -l`
-lists the same entries for both copies of `cs230/data.zip`.
+lists the same entries for both copies of `2026-fall-cs230/data.zip`.
 
 ### Phase 2: Markdown and Pages
 
@@ -277,14 +277,14 @@ sample of the 60 cross-deck links opens the right slide.
 
 ### Phase 5: PDFs
 
-Under D3 (a), add the print stylesheet and change the PDF links on `cs213/index.html` and
-`cs230/index.html` to a print note. Under (b), call headless Chrome from the program.
+Under D3 (a), add the print stylesheet and change the PDF links on `2026-fall-cs213/index.html` and
+`2026-fall-cs230/index.html` to a print note. Under (b), call headless Chrome from the program.
 
 Done when a printed deck has one slide per page in the black-and-white theme.
 
 ### Phase 6: Other Runtime Dependencies
 
-- Replace the YouTube thumbnail at `cs213/lectures/08-js-intro/lecture.md:108` with a local image
+- Replace the YouTube thumbnail at `2026-fall-cs213/lectures/08-js-intro/lecture.md:108` with a local image
   or a text link to the video.
 - Apply D4 to the analytics tag.
 
@@ -305,7 +305,7 @@ Done when a push builds and deploys with no npm install or pandoc download in th
 
 ### Phase 8: Math
 
-The only formula is `$|a - b| / ((a+b) / 2)$` at `cs230/02-variables-and-statements.md:379`. After
+The only formula is `$|a - b| / ((a+b) / 2)$` at `2026-fall-cs230/02-variables-and-statements.md:379`. After
 cutover it shows as raw text until this phase, unless you rewrite it as inline code during Phase 9.
 Later options:
 
@@ -321,8 +321,8 @@ Recommendation: inline code, unless more formulas appear.
 - Rename the front matter key `marp: true` in all 22 decks (to `deck: true`, for example). Drop
   `theme:` and `paginate:` if the program ignores them.
 - Remove `node_modules/` from `.gitignore`, and delete `_site-reference/`.
-- Change the "Slides are made with Marp" line in `index.html`, `cs213/index.html`, and
-  `cs230/index.html`.
+- Change the "Slides are made with Marp" line in `index.html`, `2026-fall-cs213/index.html`, and
+  `2026-fall-cs230/index.html`.
 
 ## Risks
 

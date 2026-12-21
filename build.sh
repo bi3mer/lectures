@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 # Build the course site into _site/.
 #
+# Each course has a folder named year-season-course, like 2026-fall-cs230.
+#
 # Every file is copied over as is, except Markdown:
 #   - a file whose front matter says `marp: true` becomes a slide deck (Marp),
 #     plus a plain Markdown copy of the deck for students to download
@@ -9,12 +11,12 @@
 # `lectures/03-css-intro/lecture.html` in the index pages work. A deck's
 # Markdown copy is foo.md, which templates/deck-to-markdown.lua makes.
 #
-# A course's data folder also becomes a zip next to it (cs230/data/ becomes
-# cs230/data.zip), so students can download every data file at once.
+# A course's data folder also becomes a zip next to it (2026-fall-cs230/data/ becomes
+# 2026-fall-cs230/data.zip), so students can download every data file at once.
 #
 # Needs pandoc, Node, and zip. Run it from anywhere:
 #   ./build.sh                              rebuild the whole site from scratch
-#   ./build.sh cs230/string-cheatsheet.md   rebuild only the named files
+#   ./build.sh 2026-fall-cs230/string-cheatsheet.md   rebuild only the named files
 #
 # Files build 4 at a time. Set JOBS to change that, e.g. JOBS=1 ./build.sh.
 set -euo pipefail
@@ -55,15 +57,15 @@ run_marp() {
 # Notes and drafts that aren't pages on the site.
 skip=(
   README.md
-  cs213/lectures/00-html-intro/lecture.md
-  cs213/lectures/01-html-text/lecture.md
-  cs213/lectures/02-html-website/lecture.md
-  cs213/lectures/03-css-intro/useful-but-not-covered.md
-  cs213/lectures/08-js-intro/plans.md
-  cs213/lectures/08-js-intro/temp.md
-  cs213/lectures/08-js-intro/todo.md
-  cs213/lectures/14-js-dom/notes.md
-  cs213/lectures/other-links-to-fix-later.md
+  2026-fall-cs213/lectures/00-html-intro/lecture.md
+  2026-fall-cs213/lectures/01-html-text/lecture.md
+  2026-fall-cs213/lectures/02-html-website/lecture.md
+  2026-fall-cs213/lectures/03-css-intro/useful-but-not-covered.md
+  2026-fall-cs213/lectures/08-js-intro/plans.md
+  2026-fall-cs213/lectures/08-js-intro/temp.md
+  2026-fall-cs213/lectures/08-js-intro/todo.md
+  2026-fall-cs213/lectures/14-js-dom/notes.md
+  2026-fall-cs213/lectures/other-links-to-fix-later.md
   future-plans/plan.md
 )
 
@@ -74,9 +76,13 @@ skip=(
 analytics='<script defer src="https://cloud.umami.is/script.js" data-website-id="03289690-de5b-45e9-ad43-20128bb55fdf" data-domains="bi3mer.github.io"></script>'
 tracked=(
   index.html
-  cs213/index.html
-  cs213/schedule.html
-  cs230/index.html
+  404.html
+  2026-fall-cs213/index.html
+  2026-fall-cs213/schedule.html
+  2026-fall-cs230/index.html
+  2027-spring-cs180/index.html
+  2027-spring-ft370/index.html
+  2027-spring-cs602/index.html
 )
 
 for tool in pandoc npx rsync zip; do
@@ -115,8 +121,8 @@ done
 # data/ folder inside it: Finder unzips data.zip into a folder named data, and
 # Windows' Extract All suggests one, so either way students get one data folder.
 # A data/ folder inside would give them data/data/ on Windows. The data page's
-# Markdown stays out, and so do cs230/data/visualization and
-# cs230/data/preparation: the visualization and data preparation decks read
+# Markdown stays out, and so do 2026-fall-cs230/data/visualization and
+# 2026-fall-cs230/data/preparation: the visualization and data preparation decks read
 # those files from GitHub, and the os module deck lists the zip's folders by
 # name.
 for dir in */data; do
@@ -174,11 +180,13 @@ build_one() {
 
   echo "page    $md"
 
-  # Path back to the site root, e.g. "../../../" for cs213/lectures/03-css-intro/foo.md.
-  local depth root course title
+  # Path back to the site root, e.g. "../../../" for 2026-fall-cs213/lectures/03-css-intro/foo.md.
+  local depth root course coursename title
   depth=$(tr -cd '/' <<<"$md" | wc -c)
   root=$(printf '../%.0s' $(seq 1 "$depth"))
   course=${md%%/*}
+  # The course without its semester: 2026-fall-cs230 becomes cs230.
+  coursename=${course##*-}
 
   # The page title is the file's first heading.
   title=$(grep -m 1 '^# ' "$md" | sed 's/^# //' || true)
@@ -192,6 +200,7 @@ build_one() {
     --metadata pagetitle="${title:-${md##*/}}" \
     --variable root="$root" \
     --variable course="$course" \
+    --variable coursename="$coursename" \
     --output "$html" || {
     echo "error: pandoc failed on $md" >&2
     return 1

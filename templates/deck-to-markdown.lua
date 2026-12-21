@@ -4,7 +4,7 @@
 --
 --   pandoc --from gfm-yaml_metadata_block --to gfm-raw_html \
 --     --lua-filter templates/deck-to-markdown.lua \
---     --metadata page=https://.../cs230/lectures/08-lists.html
+--     --metadata page=https://.../2026-fall-cs230/lectures/08-lists.html
 --
 -- `page` is the deck's URL on the site. Markdown can show a slide's code but
 -- not what its HTML draws, so the filter:

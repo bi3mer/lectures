@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CS 213: Web Development</title>
+    <link rel="stylesheet" href="../style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>CS 213: Web Development</h1>
+      <p class="subtitle">Colan Biemer · <a href="../">All courses</a></p>
+    </header>
+
+    <main>
+      <p>
+        The slides, examples, and practice for CS 213. The lectures follow the
+        <a href="schedule.html">course schedule</a>: HTML first, then CSS, then JavaScript.
+      </p>
+
+      <nav>
+        <a href="#html">HTML</a>
+        <a href="#css">CSS</a>
+        <a href="#js">JavaScript</a>
+      </nav>
+
+      <section id="html">
+        <h2>HTML</h2>
+        <p>
+          I taught HTML by live coding in class, so this section has no slides. I switched to slides
+          for CSS and JavaScript for two reasons:
+        </p>
+        <ol>
+          <li>Students found it hard to keep up with my typing.</li>
+          <li>Students wanted a reference they could return to on their own time.</li>
+        </ol>
+      </section>
+
+      <section id="css">
+        <h2>CSS</h2>
+        <div class="chapters">
+          <article class="chapter">
+            <h3><a href="lectures/03-css-intro/lecture.html">Intro to CSS</a></h3>
+            <p>Colors, selectors by tag, class, and ID, inheritance, and the cascade.</p>
+          </article>
+          <article class="chapter">
+            <h3><a href="lectures/04-css-borders/lecture.html">Borders</a></h3>
+            <p>Every element is a box: border width, style, color, and the shorthand.</p>
+          </article>
+          <article class="chapter">
+            <h3><a href="lectures/05-css-tables/lecture.html">Tables</a></h3>
+            <p>Styling table borders and striping rows with <code>:nth-child()</code>.</p>
+          </article>
+          <article class="chapter">
+            <h3><a href="lectures/06-css-layout/lecture.html">Layout</a></h3>
+            <p>From tables and floats to CSS grid, plus media queries for phones.</p>
+          </article>
+          <article class="chapter">
+            <h3><a href="lectures/07-css-bootstrap/lecture.html">Bootstrap</a></h3>
+            <p>Bootstrap's 12-column grid, spacing classes, buttons, navbars, and tables.</p>
+            <p>
+              <a href="lectures/07-css-bootstrap/examples/bootstrap/starter.html">Starter page</a> ·
+              <a href="lectures/07-css-bootstrap/examples/bootstrap/blog.html">Example blog</a>
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section id="js">
+        <h2>JavaScript</h2>
+        <div class="chapters">
+          <article class="chapter">
+            <h3><a href="lectures/08-js-intro/lecture.html">Intro to JavaScript</a></h3>
+            <p>Where JavaScript came from, the browser console, and variables.</p>
+          </article>
+          <article class="chapter">
+            <h3>
+              <a href="lectures/09-js-if/lecture.html"><code>if</code> Statements</a>
+            </h3>
+            <p>Comparison and logical operators, and choosing a path with <code>if</code>.</p>
+          </article>
+          <article class="chapter">
+            <h3><a href="lectures/10-js-objects-loops/lecture.html">Objects and Loops</a></h3>
+            <p>
+              Objects for named values, and repeating code with <code>while</code> and <code>for</code>.
+            </p>
+          </article>
+          <article class="chapter">
+            <h3><a href="lectures/11-js-arrays/lecture.html">Arrays</a></h3>
+            <p>Lists of values, the methods that change them, and copying by reference.</p>
+          </article>
+          <article class="chapter">
+            <h3>
+              <a href="lectures/12-js-math-dates-strings/lecture.html"
+                >Numbers, Math, Dates, and Strings</a
+              >
+            </h3>
+            <p>Rounding, random numbers, counting days between dates, and string methods.</p>
+          </article>
+          <article class="chapter">
+            <h3><a href="lectures/13-js-forms-dom/lecture.html">Forms and the DOM</a></h3>
+            <p>Building forms with inputs and labels, then reading them from JavaScript.</p>
+          </article>
+          <article class="chapter">
+            <h3><a href="lectures/14-js-dom/lecture.html">The Document Object Model</a></h3>
+            <p>Finding elements by selector, changing classes, adding and removing them.</p>
+          </article>
+          <article class="chapter">
+            <h3><a href="lectures/15-js-events/lecture.html">Events</a></h3>
+            <p>Responding to clicks, mouse movement, and key presses on the page.</p>
+          </article>
+          <article class="chapter">
+            <h3><a href="lectures/16-js-form-validation/lecture.html">Form Validation</a></h3>
+            <p>Checking form input with HTML attributes, CSS, and custom rules.</p>
+          </article>
+          <article class="chapter">
+            <h3><a href="lectures/17-history-of-servers/lecture.html">A History of Servers</a></h3>
+            <p>From time-sharing in 1961 through ARPANET to the first web server.</p>
+          </article>
+          <article class="chapter">
+            <h3><a href="lectures/18-what-servers-know/lecture.html">What the Server Knows About You</a></h3>
+            <p>What request headers reveal, how cookies track you, and the pushback.</p>
+          </article>
+          <article class="chapter">
+            <h3><a href="lectures/19-typescript/lecture.html">What Is TypeScript?</a></h3>
+            <p>Catching type mistakes before the code runs, and what that costs.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Slides are made with <a href="https://marp.app">Marp</a>.</p>
+    </footer>
+
+    <script>
+      // Each section with slides gets an HTML/MD switch on the right of its heading. It
+      // points every card in that section at lecture.html (the slides) or lecture.md (the
+      // Markdown copy).
+      for (const section of document.querySelectorAll("main section")) {
+        const links = section.querySelectorAll('.chapter h3 a[href$="lecture.html"]');
+        if (links.length === 0) continue;
+
+        const toggle = document.createElement("span");
+        toggle.className = "format-toggle";
+        toggle.setAttribute("role", "group");
+        toggle.setAttribute("aria-label", "Open slides as");
+
+        for (const format of ["html", "md"]) {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.textContent = format.toUpperCase();
+          button.setAttribute("aria-pressed", format === "html");
+          button.addEventListener("click", () => {
+            for (const link of links) {
+              link.href = link.getAttribute("href").replace(/\.(html|md)$/, "." + format);
+            }
+            for (const other of toggle.children) {
+              other.setAttribute("aria-pressed", other === button);
+            }
+          });
+          toggle.append(button);
+        }
+
+        section.querySelector("h2").append(toggle);
+      }
+    </script>
+  </body>
+</html>
