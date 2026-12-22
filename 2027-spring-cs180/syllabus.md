@@ -117,7 +117,7 @@ Missing two or more consecutive weeks of class is grounds for [administrative wi
 
 ## Academic Integrity and AI
 
-You can discuss concepts and general approaches with classmates, but do not share code, look at another student's code, or write code together unless the assignment allows it. Similarly, you may use AI tools such as ChatGPT or Copilot to ask general questions about the Java concepts used in an assignment. You may NOT use AI to generate, rewrite, or debug your solution, and you may NOT use AI on a quiz or exam. The program you submit must be work you typed yourself, and you must be able to explain every line.
+You can discuss concepts and general approaches with classmates, but do not share code, look at another student's code, or write code together unless the assignment allows it. Similarly, you may use AI tools such as ChatGPT or Copilot to ask general questions about the Java concepts used in an assignment. You may NOT use AI to generate, rewrite, or debug your solution, and you may NOT use AI on a quiz or exam. The program you submit must be work you typed yourself, and you must be able to explain every line. You are fully responsible for the accuracy, integrity, and quality of all work you submit, regardless of whether you used AI tools.
 
 You may NOT use methods, algorithms, or anything else that was not taught in class unless you document it in a comment. The comment must say what it is and where you learned it. For example, inheritance is not taught in this course, so using it needs a comment:
 
