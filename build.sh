@@ -6,7 +6,8 @@
 # Every file is copied over as is, except Markdown:
 #   - a file whose front matter says `marp: true` becomes a slide deck (Marp),
 #     plus a plain Markdown copy of the deck for students to download
-#   - any other Markdown file becomes a web page (pandoc, templates/page.html)
+#   - any other Markdown file becomes a web page (pandoc, templates/page.html),
+#     with a "#" link on each section heading (templates/heading-anchors.lua)
 # Either way, foo.md becomes foo.html next to where foo.md was, so links like
 # `lectures/03-css-intro/lecture.html` in the index pages work. A deck's
 # Markdown copy is foo.md, which templates/deck-to-markdown.lua makes.
@@ -204,6 +205,7 @@ build_one() {
     --to html5 \
     --standalone \
     --template templates/page.html \
+    --lua-filter templates/heading-anchors.lua \
     --syntax-highlighting=breezedark \
     --metadata pagetitle="${title:-${md##*/}}" \
     --variable root="$root" \

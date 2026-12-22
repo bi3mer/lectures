@@ -163,6 +163,30 @@ h2:has(.format-toggle) {
   padding-bottom: 8px;
 }
 
+/* The "#" link after each section heading (templates/heading-anchors.lua). It shows when the
+   mouse is over the heading or the link has keyboard focus. Phones have no hover, so there it
+   always shows, dimmed. */
+.doc .anchor {
+  color: #38728b;
+  text-decoration: none;
+  opacity: 0;
+}
+
+.doc :is(h2, h3, h4, h5, h6):hover .anchor,
+.doc .anchor:focus-visible {
+  opacity: 1;
+}
+
+.doc .anchor:hover {
+  color: #f99d1b;
+}
+
+@media (hover: none) {
+  .doc .anchor {
+    opacity: 1;
+  }
+}
+
 .doc pre,
 .doc div.sourceCode {
   background-color: #032837;
