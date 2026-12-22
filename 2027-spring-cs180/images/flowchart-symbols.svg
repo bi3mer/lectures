@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 230" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title>Flowchart symbols</title>
+  <desc>Five flowchart symbols, each with its name underneath: a rounded oval for start and end, a parallelogram for input and output, a rectangle for a process step, a diamond for a decision, and an arrow for the order of the steps.</desc>
+  <defs>
+    <marker id="head" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#38bdf8" />
+    </marker>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0 H0 V40" fill="none" stroke="#1c2e4a" stroke-width="1" />
+    </pattern>
+  </defs>
+  <rect width="900" height="230" rx="18" fill="#0f1b2d" />
+  <rect width="900" height="230" rx="18" fill="url(#grid)" />
+  <rect x="25.0" y="63.0" width="150" height="64" rx="32.0" fill="#1e293b" stroke="#64748b" stroke-width="2" />
+  <text x="100" y="101" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="16" fill="#e2e8f0" text-anchor="middle" style="font-variant-ligatures: none">Start</text>
+  <text x="100" y="191" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" fill="#94a3b8" text-anchor="middle" style="font-variant-ligatures: none">Start / End</text>
+  <path d="M218.0 63.0 H350.0 L332.0 127.0 H200.0 z" fill="#1e293b" stroke="#64748b" stroke-width="2" />
+  <text x="275" y="101" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="16" fill="#e2e8f0" text-anchor="middle" style="font-variant-ligatures: none">PROMPT x</text>
+  <text x="275" y="191" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" fill="#94a3b8" text-anchor="middle" style="font-variant-ligatures: none">Input / Output</text>
+  <rect x="375.0" y="63.0" width="150" height="64" rx="4" fill="#1e293b" stroke="#64748b" stroke-width="2" />
+  <text x="450" y="101" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="16" fill="#e2e8f0" text-anchor="middle" style="font-variant-ligatures: none">SET x = 1</text>
+  <text x="450" y="191" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" fill="#94a3b8" text-anchor="middle" style="font-variant-ligatures: none">Process</text>
+  <path d="M625 50.0 L695.0 95 L625 140.0 L555.0 95 z" fill="#1e293b" stroke="#64748b" stroke-width="2" />
+  <text x="625" y="101" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="16" fill="#e2e8f0" text-anchor="middle" style="font-variant-ligatures: none">x &gt; 0?</text>
+  <text x="625" y="191" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" fill="#94a3b8" text-anchor="middle" style="font-variant-ligatures: none">Decision</text>
+  <path d="M740 95 L850 95" fill="none" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#head)" />
+  <text x="795" y="191" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" fill="#94a3b8" text-anchor="middle" style="font-variant-ligatures: none">Flow</text>
+</svg>

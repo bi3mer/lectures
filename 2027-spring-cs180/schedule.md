@@ -7,7 +7,7 @@ Class meets on Mondays from 6:30 to 9:10 PM. This schedule is tentative. Quizzes
 | Date        | Topics                                                                                                                          | Quizzes and Assignments                |
 | ----------- | ------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------- |
 | Mon, Jan 18 | **No class (MLK Day)**                                                                                                          |                                        |
-| Mon, Jan 25 | Course Overview<br>Algorithms and Pseudocode<br>[Java and IntelliJ Setup](install-intellij.html)<br>Intro to Computers and Java |                                        |
+| Mon, Jan 25 | Course Overview<br>Algorithms and Patterns<br>[Java and IntelliJ Setup](install-intellij.html)<br>Intro to Computers and Java |                                        |
 | Mon, Feb 1  | Java Fundamentals                                                                                                               | Quiz 1                                 |
 | Mon, Feb 8  | Java Fundamentals<br>Decision Structures                                                                                        | [Assignment 1](assignments/1.html) due |
 | Mon, Feb 15 | Decision Structures                                                                                                             | Quiz 2                                 |

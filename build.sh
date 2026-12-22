@@ -67,6 +67,8 @@ skip=(
   2026-fall-cs213/lectures/08-js-intro/todo.md
   2026-fall-cs213/lectures/14-js-dom/notes.md
   2026-fall-cs213/lectures/other-links-to-fix-later.md
+  2027-spring-cs180/improvements.md
+  2027-spring-cs180/lectures/to_confirm.md
   2027-spring-cs602/time.md
   2027-spring-ft370/time.md
   future-plans/plan.md

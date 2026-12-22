@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 620" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title>Flowchart: largest of two numbers</title>
+  <desc>Start. Input num1 and num2. Decision: is num1 greater than num2? If yes, set max to num1. If no, set max to num2. Both paths meet, then display "The maximum is " plus max. End.</desc>
+  <defs>
+    <marker id="head" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#38bdf8" />
+    </marker>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0 H0 V40" fill="none" stroke="#1c2e4a" stroke-width="1" />
+    </pattern>
+  </defs>
+  <rect width="600" height="620" rx="18" fill="#0f1b2d" />
+  <rect width="600" height="620" rx="18" fill="url(#grid)" />
+  <rect x="230.0" y="25.0" width="140" height="50" rx="25.0" fill="#1e293b" stroke="#64748b" stroke-width="2" />
+  <text x="300" y="56" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19" fill="#e2e8f0" text-anchor="middle" style="font-variant-ligatures: none">Start</text>
+  <path d="M300 75 L300 112" fill="none" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#head)" />
+  <path d="M168.0 115.0 H450.0 L432.0 175.0 H150.0 z" fill="#1e293b" stroke="#64748b" stroke-width="2" />
+  <text x="300" y="151" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="17" fill="#e2e8f0" text-anchor="middle" style="font-variant-ligatures: none">PROMPT num1, num2</text>
+  <path d="M300 175 L300 212" fill="none" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#head)" />
+  <path d="M300 215.0 L430.0 265 L300 315.0 L170.0 265 z" fill="#1e293b" stroke="#64748b" stroke-width="2" />
+  <text x="300" y="271" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="17" fill="#e2e8f0" text-anchor="middle" style="font-variant-ligatures: none">num1 &gt; num2?</text>
+  <path d="M170 265 L130 265 L130 342" fill="none" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#head)" />
+  <path d="M430 265 L470 265 L470 342" fill="none" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#head)" />
+  <text x="150" y="251" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#94a3b8" text-anchor="middle" style="font-variant-ligatures: none">Yes</text>
+  <text x="450" y="251" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#94a3b8" text-anchor="middle" style="font-variant-ligatures: none">No</text>
+  <rect x="20.0" y="345.0" width="220" height="60" rx="4" fill="#1e293b" stroke="#64748b" stroke-width="2" />
+  <text x="130" y="381" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="17" fill="#e2e8f0" text-anchor="middle" style="font-variant-ligatures: none">SET max = num1</text>
+  <rect x="360.0" y="345.0" width="220" height="60" rx="4" fill="#1e293b" stroke="#64748b" stroke-width="2" />
+  <text x="470" y="381" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="17" fill="#e2e8f0" text-anchor="middle" style="font-variant-ligatures: none">SET max = num2</text>
+  <path d="M130 405 L130 440 L300 440 L300 462" fill="none" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#head)" />
+  <path d="M470 405 L470 440 L300 440" fill="none" stroke="#38bdf8" stroke-width="2.5" />
+  <path d="M98.0 465.0 H520.0 L502.0 525.0 H80.0 z" fill="#1e293b" stroke="#64748b" stroke-width="2" />
+  <text x="300" y="501" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="17" fill="#e2e8f0" text-anchor="middle" style="font-variant-ligatures: none">DISPLAY "The maximum is " + max</text>
+  <path d="M300 525 L300 552" fill="none" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#head)" />
+  <rect x="230.0" y="555.0" width="140" height="50" rx="25.0" fill="#1e293b" stroke="#64748b" stroke-width="2" />
+  <text x="300" y="586" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19" fill="#e2e8f0" text-anchor="middle" style="font-variant-ligatures: none">End</text>
+</svg>
