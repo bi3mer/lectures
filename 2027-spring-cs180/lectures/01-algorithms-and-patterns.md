@@ -54,7 +54,7 @@ Around 825, he wrote a book on doing arithmetic with Indian numerals, the digits
 
 His other famous book, _Al-Jabr_, gave us the word **algebra** [[1]](#43).
 
-<span class="credit">Stamp: USSR, 1983, public domain ([Commons](<https://commons.wikimedia.org/wiki/File:1983_CPA_5426_(1).png>)). No portrait of him survives, so the face is imagined.</span>
+<span class="credit">Stamp: USSR, 1983, public domain ([Commons](<https://commons.wikimedia.org/wiki/File:1983_CPA_5426_(1).png>)). The face is imagined.</span>
 
 ---
 
@@ -118,8 +118,8 @@ In 1968, Donald Knuth listed five properties of an algorithm [[5, 6]](#43):
 
 - **Finiteness:** it always ends after a finite number of steps.
 - **Definiteness:** each step is exact, with only one meaning.
-- **Input:** it starts from zero or more given values.
-- **Output:** it produces one or more results.
+- **Input:** it starts from values given before it begins.
+- **Output:** it produces results that relate to the inputs in a set way.
 - **Effectiveness:** each step is simple enough to do exactly, by hand if needed.
 
 ---
@@ -176,7 +176,7 @@ Lillian Gilbreth was a psychologist and industrial engineer. In 1965, she became
 
 ## 1947: Flow Diagrams for Programs
 
-In 1947, Herman Goldstine and John von Neumann used flow diagrams to plan programs for an electronic computer before writing them [[7, 9]](#43).
+In 1947, Herman Goldstine and John von Neumann used flow diagrams to plan programs for an electronic computer before writing them [[7]](#43), [[9]](#44).
 
 In the 1960s, ANSI (the American National Standards Institute) set standard flowchart symbols. The current standard, ISO 5807, dates from 1985 [[7]](#43).
 
@@ -285,13 +285,13 @@ Read daily rainfall amounts until the number 99999 appears.
 Display the average of the amounts before 99999.
 ```
 
-Of 31 students, 23 turned in an answer, and 9 were correct [[13, 14]](#44). In 1983, 8 of 58 students (14%) solved it [[13, 15]](#44).
+Of 31 students, 23 turned in an answer, and 9 were correct [[13]](#44), [[14]](#45). In 1983, 8 of 58 students (14%) solved it [[13]](#44), [[15]](#45).
 
 ---
 
 ## 1986: Plans
 
-Soloway studied programs in terms of **plans**: stored solutions to small goals that come up all the time, like keeping a running total [[13, 16]](#44).
+Soloway studied programs in terms of **plans**: stored solutions to small goals that come up all the time, like keeping a running total [[13]](#44), [[16]](#45).
 
 Experts have many plans, and they combine them. Beginners have few, so they build every piece from scratch [[13]](#44).
 
@@ -328,7 +328,7 @@ Jorma Sajaniemi sorted the variables in beginners' programs by the job each one 
 
 ## 2015: Rainfall Again
 
-Otto Seppälä and four colleagues gave Rainfall to first-year students at three schools. In all three, at least about half solved it fully [[13]](#44).
+Otto Seppälä and four colleagues gave Rainfall to first-year students at three schools. In all three, about half or more solved it fully [[13]](#44).
 
 Most of the bugs came from not handling invalid or missing input, like no amounts before 99999 [[13]](#44).
 
@@ -656,7 +656,7 @@ Four patterns: a sentinel, a running total, a counter, and a guard.
 
 [8] "Lillian Moller Gilbreth," _Wikipedia_. [Online]. Available: [https://en.wikipedia.org/wiki/Lillian_Moller_Gilbreth](https://en.wikipedia.org/wiki/Lillian_Moller_Gilbreth) (accessed Dec. 22, 2026).
 
-[9] H. H. Goldstine and J. von Neumann, "Planning and coding of problems for an electronic computing instrument," Part II, Vol. 1, Institute for Advanced Study, Princeton, NJ, USA, 1947.
+[9] H. H. Goldstine and J. von Neumann, "Planning and coding of problems for an electronic computing instrument," Part II, Vol. 1, unpublished report, 1947.
 
 [10] "Pseudocode," _Wikipedia_. [Online]. Available: [https://en.wikipedia.org/wiki/Pseudocode](https://en.wikipedia.org/wiki/Pseudocode) (accessed Dec. 22, 2026).
 
@@ -676,9 +676,9 @@ Four patterns: a sentinel, a running total, a counter, and a guard.
 
 [14] E. Soloway, K. Ehrlich, J. G. Bonar, and J. Greenspan, "What do novices know about programming?," in _Directions in Human–Computer Interactions_, vol. 6, A. Badre and B. Shneiderman, Eds. Norwood, NJ, USA: Ablex, 1982, pp. 27–54.
 
-[15] E. Soloway, J. G. Bonar, and K. Ehrlich, "Cognitive strategies and looping constructs: An empirical study," _Commun. ACM_, vol. 26, no. 11, pp. 853–860, 1983.
+[15] E. Soloway, J. G. Bonar, and K. Ehrlich, "Cognitive strategies and looping constructs: An empirical study," _Commun. ACM_, vol. 26, no. 11, pp. 853–860, 1983, doi: [10.1145/182.358436](https://doi.org/10.1145/182.358436).
 
-[16] E. Soloway, "Learning to program = learning to construct mechanisms and explanations," _Commun. ACM_, vol. 29, no. 9, pp. 850–858, 1986.
+[16] E. Soloway, "Learning to program = learning to construct mechanisms and explanations," _Commun. ACM_, vol. 29, no. 9, pp. 850–858, 1986, doi: [10.1145/6592.6594](https://doi.org/10.1145/6592.6594).
 
 [17] "Software design pattern," _Wikipedia_. [Online]. Available: [https://en.wikipedia.org/wiki/Software_design_pattern](https://en.wikipedia.org/wiki/Software_design_pattern) (accessed Dec. 22, 2026).
 

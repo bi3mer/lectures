@@ -84,9 +84,9 @@ You should see the `CS180` project on the left, with a folder inside it called `
 
    ```java
    public class Test {
-       static void main(String[] args) {
-           System.out.println("Hello World!");
-       }
+     static void main(String[] args) {
+       System.out.println("Hello World!");
+     }
    }
    ```
 

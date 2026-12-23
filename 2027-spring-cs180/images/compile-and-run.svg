@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 360" font-family="Helvetica, Arial, sans-serif" font-size="22">
+  <title>Compiling and running Java</title>
+  <desc>Main.java goes into javac, which writes Main.class (bytecode). The same Main.class then runs on three JVMs: one on a Windows laptop with an x86 processor, one on a Mac with an ARM processor, and one on a Linux server.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#444"/>
+    </marker>
+  </defs>
+  <g stroke="#444" stroke-width="2" fill="#fff">
+    <rect x="20" y="150" width="150" height="60" rx="8"/>
+    <rect x="230" y="150" width="130" height="60" rx="8" fill="#eef3fb"/>
+    <rect x="420" y="150" width="170" height="60" rx="8"/>
+    <rect x="660" y="40" width="220" height="70" rx="8" fill="#eef3fb"/>
+    <rect x="660" y="145" width="220" height="70" rx="8" fill="#eef3fb"/>
+    <rect x="660" y="250" width="220" height="70" rx="8" fill="#eef3fb"/>
+  </g>
+  <g stroke="#444" stroke-width="2" marker-end="url(#arrow)">
+    <line x1="170" y1="180" x2="228" y2="180"/>
+    <line x1="360" y1="180" x2="418" y2="180"/>
+    <line x1="590" y1="170" x2="658" y2="80"/>
+    <line x1="590" y1="180" x2="658" y2="180"/>
+    <line x1="590" y1="190" x2="658" y2="283"/>
+  </g>
+  <g text-anchor="middle" fill="#222">
+    <text x="95" y="187" font-family="monospace">Main.java</text>
+    <text x="95" y="240" font-size="17" fill="#555">your code</text>
+    <text x="295" y="187" font-family="monospace">javac</text>
+    <text x="295" y="240" font-size="17" fill="#555">compiler</text>
+    <text x="505" y="187" font-family="monospace">Main.class</text>
+    <text x="505" y="240" font-size="17" fill="#555">bytecode</text>
+    <text x="770" y="70">JVM</text>
+    <text x="770" y="97" font-size="17" fill="#555">Windows, x86</text>
+    <text x="770" y="175">JVM</text>
+    <text x="770" y="202" font-size="17" fill="#555">Mac, ARM</text>
+    <text x="770" y="280">JVM</text>
+    <text x="770" y="307" font-size="17" fill="#555">Linux server</text>
+  </g>
+</svg>

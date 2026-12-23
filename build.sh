@@ -68,7 +68,7 @@ skip=(
   2026-fall-cs213/lectures/14-js-dom/notes.md
   2026-fall-cs213/lectures/other-links-to-fix-later.md
   2027-spring-cs180/improvements.md
-  2027-spring-cs180/lectures/to_confirm.md
+  '2027-spring-cs180/*/to_confirm/*.md'
   2027-spring-cs602/time.md
   2027-spring-ft370/time.md
   future-plans/plan.md
@@ -136,10 +136,12 @@ for dir in */data; do
   (cd "$dir" && zip -q -r -X "$repo/$out/$dir.zip" . -x '*.md' '*.DS_Store' 'visualization/*' 'preparation/*')
 done
 
+# An entry may be a glob pattern, such as a course's to_confirm/ folders.
 is_skipped() {
   local f
   for f in "${skip[@]}"; do
-    [[ "$1" == "$f" ]] && return 0
+    # shellcheck disable=SC2053 # unquoted on purpose, so patterns match
+    [[ "$1" == $f ]] && return 0
   done
   return 1
 }
